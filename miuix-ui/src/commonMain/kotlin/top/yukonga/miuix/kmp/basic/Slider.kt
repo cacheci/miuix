@@ -884,7 +884,7 @@ private fun SliderTrack(
                     )
                 } else {
                     Modifier
-                }
+                },
             )
             .clip(CircleShape)
             .drawBehind {
@@ -1030,7 +1030,7 @@ private fun RangeSliderTrack(
                     )
                 } else {
                     Modifier
-                }
+                },
             )
             .clip(CircleShape)
             .drawBehind {

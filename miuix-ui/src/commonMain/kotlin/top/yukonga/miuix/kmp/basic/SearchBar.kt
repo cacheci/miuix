@@ -267,9 +267,11 @@ fun InputField(
                             Modifier.border(
                                 width = borderWidth ?: SearchBarDefaults.HighContrastBorderWidth,
                                 color = borderColor,
-                                shape = capsuleShape
+                                shape = capsuleShape,
                             )
-                        } else Modifier
+                        } else {
+                            Modifier
+                        },
                     )
                     .background(
                         color = color,
@@ -288,8 +290,9 @@ fun InputField(
                             .heightIn(min = SearchBarDefaults.InputFieldMinHeight),
                         contentAlignment = Alignment.CenterStart,
                     ) {
-                        val mergedLabelStyle = remember(textStyle) {
-                            TextStyle(fontSize = SearchBarDefaults.InputFieldFontSize, fontWeight = FontWeight.Medium).merge(textStyle)
+                        val baseLabelStyle = MiuixTheme.textStyles.main
+                        val mergedLabelStyle = remember(baseLabelStyle, textStyle) {
+                            baseLabelStyle.copy(fontSize = SearchBarDefaults.InputFieldFontSize, fontWeight = FontWeight.Medium).merge(textStyle)
                         }
                         Text(
                             text = labelText,

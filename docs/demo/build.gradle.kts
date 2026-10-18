@@ -1,9 +1,6 @@
 // Copyright 2025, compose-miuix-ui contributors
 // SPDX-License-Identifier: Apache-2.0
 
-import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin
-import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension
-
 plugins {
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.composeMultiplatform)
@@ -31,8 +28,4 @@ kotlin {
             implementation(projects.miuixNav)
         }
     }
-}
-
-rootProject.plugins.withType<YarnPlugin> {
-    rootProject.the<YarnRootExtension>().lockFileDirectoryProperty = rootProject.file("docs/demo").resolve("kotlin-js-store")
 }

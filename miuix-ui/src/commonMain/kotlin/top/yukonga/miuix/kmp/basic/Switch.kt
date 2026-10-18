@@ -155,7 +155,9 @@ fun Switch(
                         color = colors.borderColor,
                         shape = capsuleShape,
                     )
-                } else Modifier
+                } else {
+                    Modifier
+                },
             )
             .clip(capsuleShape)
             .drawBehind {
@@ -223,7 +225,7 @@ fun Switch(
                         )
                     } else {
                         Modifier
-                    }
+                    },
                 )
                 .then(
                     if (enabled) {

@@ -193,7 +193,9 @@ private fun BasicCard(
                             color = colors.borderColor,
                             cornerRadius = cornerRadius,
                         )
-                    } else Modifier
+                    } else {
+                        Modifier
+                    },
                 ),
             propagateMinConstraints = true,
         ) {

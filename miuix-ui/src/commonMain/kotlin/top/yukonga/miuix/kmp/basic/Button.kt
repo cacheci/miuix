@@ -86,7 +86,7 @@ fun Button(
                         )
                     } else {
                         Modifier
-                    }
+                    },
                 )
                 .clickable(
                     interactionSource = interactionSource,

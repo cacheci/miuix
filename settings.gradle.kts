@@ -6,6 +6,8 @@
 rootProject.name = "compose-miuix-ui"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+enableFeaturePreview("NO_IMPLICIT_LOOKUP_IN_PARENT_PROJECTS")
+enableFeaturePreview("ENHANCED_GRAPH_ORDERING")
 
 pluginManagement {
     repositories {
@@ -48,10 +50,12 @@ include(":miuix-blur")
 include(":miuix-squircle")
 include(":miuix-icons")
 include(":miuix-nav")
+include(":miuix-window")
 
 include(":example:shared")
 include(":example:android")
 include(":example:desktop")
+include(":example:desktop-nucleus")
 include(":example:web")
 include(":example:macos")
 

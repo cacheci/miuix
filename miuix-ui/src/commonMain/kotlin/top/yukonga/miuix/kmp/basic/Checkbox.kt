@@ -84,9 +84,14 @@ fun Checkbox(
         transitionSpec = { tween(durationMillis = 300, easing = FastOutSlowInEasing) },
         label = "ForegroundColor",
     ) {
-        if (it != ToggleableState.Off) colors.checkedForegroundColor(
-            enabled, MiuixTheme.highContrastMode
-        ) else colors.uncheckedForegroundColor(enabled)
+        if (it != ToggleableState.Off) {
+            colors.checkedForegroundColor(
+                enabled,
+                MiuixTheme.highContrastMode,
+            )
+        } else {
+            colors.uncheckedForegroundColor(enabled)
+        }
     }
 
     val checkAlphaState = transition.animateFloat(
@@ -185,13 +190,17 @@ fun Checkbox(
                 enabled = enabled,
                 delay = null,
             )
-            .then(if (showBorder) {
-                Modifier.border(
-                    width = borderWidth ?: CheckboxDefaults.HighContrastBorderWidth,
-                    color = colors.borderColor,
-                    shape = capsuleShape
-                )
-            } else Modifier)
+            .then(
+                if (showBorder) {
+                    Modifier.border(
+                        width = borderWidth ?: CheckboxDefaults.HighContrastBorderWidth,
+                        color = colors.borderColor,
+                        shape = capsuleShape,
+                    )
+                } else {
+                    Modifier
+                },
+            )
             .clip(capsuleShape)
             .drawWithCache {
                 val viewportSize = 23f
@@ -394,9 +403,15 @@ data class CheckboxColors(
     private val uncheckedBackgroundColor: Color,
     private val disabledCheckedBackgroundColor: Color,
     private val disabledUncheckedBackgroundColor: Color,
-    private val borderAllColor: Color
+    private val borderAllColor: Color,
 ) {
-    internal fun checkedForegroundColor(enabled: Boolean, highContrast: Boolean): Color = if (enabled) checkedForegroundColor else if (highContrast) borderAllColor else disabledCheckedForegroundColor
+    internal fun checkedForegroundColor(enabled: Boolean, highContrast: Boolean): Color = if (enabled) {
+        checkedForegroundColor
+    } else if (highContrast) {
+        borderAllColor
+    } else {
+        disabledCheckedForegroundColor
+    }
 
     internal fun uncheckedForegroundColor(enabled: Boolean): Color = if (enabled) uncheckedForegroundColor else disabledUncheckedForegroundColor
 

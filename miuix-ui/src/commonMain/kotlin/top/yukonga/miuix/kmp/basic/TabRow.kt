@@ -326,7 +326,9 @@ fun TabRowWithContour(
                             color = colors.borderColor(),
                             cornerRadius = outerCornerRadius,
                         )
-                    } else Modifier
+                    } else {
+                        Modifier
+                    },
                 )
                 .padding(contourPadding)
                 .nestedScroll(nestedScrollConnection)
@@ -348,7 +350,9 @@ fun TabRowWithContour(
                                 color = colors.borderColor(),
                                 cornerRadius = config.cornerRadius,
                             )
-                        } else Modifier
+                        } else {
+                            Modifier
+                        },
                     ),
             )
             LazyRow(

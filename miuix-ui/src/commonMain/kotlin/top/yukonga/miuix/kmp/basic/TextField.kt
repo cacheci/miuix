@@ -446,9 +446,23 @@ private fun TextFieldChrome(
     innerTextField: @Composable () -> Unit,
 ) {
     val borderWidthState = animateDpAsState(
-        if (isFocused) TextFieldDefaults.BorderWidth else if (MiuixTheme.highContrastMode) TextFieldDefaults.HighContrastBorderWidth else 0.dp
+        if (isFocused) {
+            TextFieldDefaults.BorderWidth
+        } else if (MiuixTheme.highContrastMode) {
+            TextFieldDefaults.HighContrastBorderWidth
+        } else {
+            0.dp
+        },
     )
-    val borderColorState = animateColorAsState(if (isFocused) colors.borderColor else if (MiuixTheme.highContrastMode) colors.highContrastBorderColor else colors.backgroundColor)
+    val borderColorState = animateColorAsState(
+        if (isFocused) {
+            colors.borderColor
+        } else if (MiuixTheme.highContrastMode) {
+            colors.highContrastBorderColor
+        } else {
+            colors.backgroundColor
+        },
+    )
     val labelAnim = animateDpAsState(
         when (labelState) {
             LabelAnimState.Floating -> -insideMargin.height / 2

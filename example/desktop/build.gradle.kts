@@ -16,10 +16,13 @@ kotlin {
     jvm("desktop")
 
     sourceSets {
-        val desktopMain by getting
-        desktopMain.dependencies {
-            implementation(projects.example.shared)
-            implementation(compose.desktop.currentOs)
+        named("desktopMain") {
+            dependencies {
+                implementation(projects.miuixWindow)
+                implementation(projects.example.shared)
+                implementation(compose.desktop.currentOs)
+                implementation(libs.nucleus.darkmode.detector)
+            }
         }
     }
 }
@@ -27,6 +30,9 @@ kotlin {
 compose.desktop {
     application {
         mainClass = "Main_desktopKt"
+        buildTypes.release.proguard {
+            configurationFiles.from(project.file("proguard-rules.pro"))
+        }
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = BuildConfig.APPLICATION_NAME

@@ -82,7 +82,7 @@ fun IconButton(
                     )
                 } else {
                     Modifier
-                }
+                },
             )
             .squircleSurface(color = backgroundColor, cornerRadius = cornerRadius)
             .then(clickableModifier),
