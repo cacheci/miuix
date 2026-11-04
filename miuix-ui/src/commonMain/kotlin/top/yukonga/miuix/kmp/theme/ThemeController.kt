@@ -226,7 +226,7 @@ internal fun monetSystemColors(dark: Boolean): Colors = colorsFromSeed(seed = Co
  *   set to a System or MonetSystem mode and the dark mode is not explicitly specified.
  * @param highContrastLightColors The color scheme used for high-contrast light appearance.
  * @param highContrastDarkColors The color scheme used for high-contrast dark appearance.
- * @param isHighContrast Whether high-contrast colors are enabled for non-Monet modes.
+ * @param isHighContrast Whether high-contrast colors are enabled.
  */
 @Stable
 class ThemeController(
@@ -271,22 +271,34 @@ class ThemeController(
         ColorSchemeMode.MonetSystem -> {
             val dark = isDark ?: isSystemInDarkTheme()
             keyColor?.let {
-                remember(keyColor, dark, colorSpec, paletteStyle) { colorsFromSeed(seed = it, colorSpec = colorSpec, paletteStyle = paletteStyle, dark = dark) }
-            } ?: platformDynamicColors(dark = dark)
+                remember(keyColor, dark, colorSpec, paletteStyle, isHighContrast) {
+                    colorsFromSeed(seed = it, colorSpec = colorSpec, paletteStyle = paletteStyle, dark = dark)
+                        .highContrastIf(isHighContrast)
+                }
+            } ?: platformDynamicColors(dark = dark).highContrastIf(isHighContrast)
         }
 
         ColorSchemeMode.MonetLight -> {
             keyColor?.let {
-                remember(keyColor, colorSpec, paletteStyle) { colorsFromSeed(seed = it, colorSpec = colorSpec, paletteStyle = paletteStyle, dark = false) }
-            } ?: platformDynamicColors(dark = false)
+                remember(keyColor, colorSpec, paletteStyle, isHighContrast) {
+                    colorsFromSeed(seed = it, colorSpec = colorSpec, paletteStyle = paletteStyle, dark = false)
+                        .highContrastIf(isHighContrast)
+                }
+            } ?: platformDynamicColors(dark = false).highContrastIf(isHighContrast)
         }
 
         ColorSchemeMode.MonetDark -> {
             keyColor?.let {
-                remember(keyColor, colorSpec, paletteStyle) { colorsFromSeed(seed = it, colorSpec = colorSpec, paletteStyle = paletteStyle, dark = true) }
-            } ?: platformDynamicColors(dark = true)
+                remember(keyColor, colorSpec, paletteStyle, isHighContrast) {
+                    colorsFromSeed(seed = it, colorSpec = colorSpec, paletteStyle = paletteStyle, dark = true)
+                        .highContrastIf(isHighContrast)
+                }
+            } ?: platformDynamicColors(dark = true).highContrastIf(isHighContrast)
         }
     }
 }
+
+private fun Colors.highContrastIf(enabled: Boolean): Colors =
+    if (enabled) highContrastFlattened() else this
 
 internal val LocalColorSchemeMode: ProvidableCompositionLocal<ColorSchemeMode?> = staticCompositionLocalOf { null }

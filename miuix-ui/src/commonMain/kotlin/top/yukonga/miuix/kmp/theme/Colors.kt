@@ -615,22 +615,85 @@ internal fun Colors.updateColorsFrom(other: Colors) {
     sliderBackground = other.sliderBackground
 }
 
-fun highContrastLightColorScheme(): Colors = lightColorScheme(
-    primary = Color(0xFF0042B8),
-    surface = Color(0xFFE7E7E7),
-    onSurfaceContainerHigh = Color(0xFF393939),
-    dividerLine = Color(0xFF242424),
-    outline = Color(0xFF242424),
-    onBackgroundVariant = Color(0xFF38394E),
-)
+fun highContrastLightColorScheme(): Colors {
+    val hcBackground = Color.White
+    val hcSurface = Color(0xFFE7E7E7)
+    val hcText = Color.Black
+    return lightColorScheme(
+        primary = Color(0xFF0042B8),
+        background = hcBackground,
+        surface = hcSurface,
+        secondary = hcSurface,
+        onSecondary = hcText,
+        secondaryVariant = hcSurface,
+        onSecondaryVariant = hcText,
+        secondaryContainer = hcSurface,
+        onSecondaryContainer = hcText,
+        secondaryContainerVariant = hcSurface,
+        onSecondaryContainerVariant = hcText,
+        surfaceContainer = hcBackground,
+        surfaceContainerHigh = hcSurface,
+        surfaceContainerHighest = hcSurface,
+        onSurfaceContainer = hcText,
+        onSurfaceContainerHigh = hcText,
+        onSurfaceContainerHighest = hcText,
+        dividerLine = Color(0xFF242424),
+        outline = Color(0xFF242424),
+        onBackgroundVariant = Color(0xFF38394E),
+    )
+}
 
-fun highContrastDarkColorScheme(): Colors = darkColorScheme(
-    primary = Color(0xFF5899FF),
-    onPrimary = Color(0xFF00163D),
-    onSurfaceContainerHigh = Color(0xFFBBBBBB),
-    dividerLine = Color(0xFF919191),
-    outline = Color(0xFF919191),
-    onBackgroundVariant = Color(0xFFAEB5D4),
+fun highContrastDarkColorScheme(): Colors {
+    val hcBackground = Color(0xFF242424)
+    val hcSurface = Color.Black
+    val hcText = Color(0xFFF2F2F2)
+    return darkColorScheme(
+        primary = Color(0xFF5899FF),
+        onPrimary = Color(0xFF00163D),
+        background = hcBackground,
+        surface = hcSurface,
+        secondary = hcSurface,
+        onSecondary = hcText,
+        secondaryVariant = hcSurface,
+        onSecondaryVariant = hcText,
+        secondaryContainer = hcSurface,
+        onSecondaryContainer = hcText,
+        secondaryContainerVariant = hcSurface,
+        onSecondaryContainerVariant = hcText,
+        surfaceContainer = hcBackground,
+        surfaceContainerHigh = hcSurface,
+        surfaceContainerHighest = hcSurface,
+        onSurfaceContainer = hcText,
+        onSurfaceContainerHigh = hcText,
+        onSurfaceContainerHighest = hcText,
+        dividerLine = Color(0xFF919191),
+        outline = Color(0xFF919191),
+        onBackgroundVariant = Color(0xFFAEB5D4),
+    )
+}
+
+/**
+ * High-contrast variant of a dynamically generated scheme: neutral container
+ * fills snap to the scheme's `surface` and their foregrounds to `onSurface`,
+ * matching the static high-contrast schemes. `surface` and `background` keep the
+ * generated values, so they may still be the same tone depending on the Monet
+ * palette. Disabled pairs are intentionally left untouched.
+ */
+internal fun Colors.highContrastFlattened(): Colors = copy(
+    secondary = surface,
+    onSecondary = onSurface,
+    secondaryVariant = surface,
+    onSecondaryVariant = onSurface,
+    secondaryContainer = surface,
+    onSecondaryContainer = onSurface,
+    secondaryContainerVariant = surface,
+    onSecondaryContainerVariant = onSurface,
+    surfaceContainer = surface,
+    surfaceContainerHigh = surface,
+    surfaceContainerHighest = surface,
+    onSurfaceContainer = onSurface,
+    onSurfaceContainerHigh = onSurface,
+    onSurfaceContainerHighest = onSurface,
 )
 
 internal val LocalColors = staticCompositionLocalOf { lightColorScheme() }
