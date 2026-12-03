@@ -74,7 +74,6 @@ fun IconButton(
     Box(
         modifier = modifier
             .defaultMinSize(minWidth = minWidth, minHeight = minHeight)
-            .squircleSurface(color = backgroundColor, cornerRadius = cornerRadius)
             .then(
                 if (showBorder) {
                     Modifier.squircleBorder(
@@ -84,8 +83,9 @@ fun IconButton(
                     )
                 } else {
                     Modifier
-                }
+                },
             )
+            .squircleSurface(color = backgroundColor, cornerRadius = cornerRadius)
             .then(clickableModifier),
         contentAlignment = Alignment.Center,
     ) {
