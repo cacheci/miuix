@@ -5,7 +5,6 @@ package top.yukonga.miuix.kmp.basic
 
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -24,10 +23,11 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.IntrinsicMeasurable
 import androidx.compose.ui.layout.IntrinsicMeasureScope
@@ -49,6 +49,9 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.anim.SinOutEasing
+import top.yukonga.miuix.kmp.layout.PopupBorder
+import top.yukonga.miuix.kmp.layout.drawPopupSurface
+import top.yukonga.miuix.kmp.layout.resolvePopupBorder
 import top.yukonga.miuix.kmp.squircle.addSquircleRect
 import top.yukonga.miuix.kmp.squircle.isSquircleEnabled
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -588,6 +591,8 @@ fun rememberListPopupLayoutInfo(
  * @param popupLayoutPosition The [PopupLayoutPosition] describing the popup's spawn direction.
  * @param localTransformOrigin The transform origin local to the content used while scaling.
  * @param modifier The modifier to be applied to the popup container.
+ * @param borderWidth The border width, or null to use the theme setting. Zero hides the border.
+ * @param borderColor The border color, or [Color.Unspecified] to use the theme outline.
  * @param content The content of the popup.
  */
 @Composable
@@ -599,8 +604,11 @@ fun ListPopupContent(
     popupLayoutPosition: PopupLayoutPosition,
     localTransformOrigin: TransformOrigin,
     modifier: Modifier = Modifier,
+    borderWidth: Dp? = null,
+    borderColor: Color = Color.Unspecified,
     content: @Composable () -> Unit,
 ) {
+    val border = resolvePopupBorder(borderWidth, borderColor)
     val cornerRadius = 16.dp
     val backgroundColor = MiuixTheme.colorScheme.surfaceContainer
 
@@ -620,8 +628,14 @@ fun ListPopupContent(
                 val size = coordinates.size
                 if (popupContentSize != size) onPopupContentSizeChange(size)
             }
-            .popupClipReveal(fractionProgress, popupLayoutPosition, cornerRadius, isSquircleEnabled())
-            .background(color = backgroundColor),
+            .popupClipReveal(
+                fractionProgress,
+                popupLayoutPosition,
+                cornerRadius,
+                isSquircleEnabled(),
+                surfaceColor = backgroundColor,
+                border = border,
+            ),
     ) {
         content()
     }
@@ -631,16 +645,16 @@ fun ListPopupContent(
  * Directional clip-reveal used during popup enter/exit. The visible band grows along the popup's
  * spawn direction encoded by [popupLayoutPosition] as [fractionProgress] moves 0 → 1: from the top
  * when shown below the anchor, from the bottom when shown above, and outwards from the center
- * otherwise. The band itself is shaped as a squircle (via [addSquircleRect]) so the four corners
- * stay aligned with the surrounding [squircleSurface] / [squircleClip] during reveal — when
- * [squircleEnabled] is `false`, [addSquircleRect] falls back to a plain rounded rectangle to
- * match the squircle modifiers' fallback rendering.
+ * otherwise. The visible shape clips the content and, when [surfaceColor] is supplied, also
+ * defines the surface fill and border. The corners match the theme's squircle setting.
  */
 internal fun Modifier.popupClipReveal(
     fractionProgress: () -> Float,
     popupLayoutPosition: PopupLayoutPosition,
     cornerRadius: Dp,
     squircleEnabled: Boolean,
+    surfaceColor: Color? = null,
+    border: PopupBorder? = null,
 ): Modifier = drawWithCache {
     val path = Path()
     val showBelow = popupLayoutPosition.showBelow
@@ -667,18 +681,11 @@ internal fun Modifier.popupClipReveal(
             cornerRadius = cornerRadius.toPx(),
             squircleEnabled = squircleEnabled,
         )
-        if (clipStart == 0f) {
-            clipPath(path) {
-                this@onDrawWithContent.drawContent()
-            }
+        if (clipStart != 0f) path.translate(Offset(0f, clipStart))
+        if (surfaceColor != null) {
+            drawPopupSurface(path, surfaceColor, border)
         } else {
-            translate(top = clipStart) {
-                clipPath(path) {
-                    translate(top = -clipStart) {
-                        this@onDrawWithContent.drawContent()
-                    }
-                }
-            }
+            clipPath(path) { this@onDrawWithContent.drawContent() }
         }
     }
 }

@@ -86,6 +86,7 @@ Scaffold {
 | minHeight       | Dp                     | 按钮最小高度          | IconButtonDefaults.MinHeight    | 否       |
 | minWidth        | Dp                     | 按钮最小宽度          | IconButtonDefaults.MinWidth     | 否       |
 | content         | @Composable () -> Unit | 按钮内容，通常是 Icon | -                               | 是       |
+| borderWidth | Dp? | 边框宽度，为 null 时使用主题设置 | null | 否 |
 
 ### IconButtonDefaults 对象
 

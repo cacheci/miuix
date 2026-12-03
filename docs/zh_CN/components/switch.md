@@ -51,6 +51,7 @@ Switch(
 | modifier        | Modifier             | 应用于开关的修饰符       | Modifier                      | 否       |
 | colors          | SwitchColors         | 开关的颜色配置           | SwitchDefaults.switchColors() | 否       |
 | enabled         | Boolean              | 开关是否可交互           | true                          | 否       |
+| borderWidth | Dp? | 边框宽度，为 null 时使用主题设置 | null | 否 |
 
 ### SwitchDefaults 对象
 

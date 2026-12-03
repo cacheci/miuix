@@ -102,6 +102,8 @@ OverlayListPopup(
 }
 ```
 
+A `null` `borderWidth` follows `showBorders` and uses 1 dp when enabled. A positive width enables the border for this popup, and `0.dp` hides it. The default `borderColor` of `Color.Unspecified` uses the current theme’s `outline`.
+
 ## Properties
 
 ### OverlayListPopup
@@ -118,6 +120,8 @@ OverlayListPopup(
 | maxHeight             | Dp?                         | Maximum height of the popup content.                              | null                                       |
 | minWidth              | Dp                          | Minimum width of the popup content.                               | ListPopupDefaults.MinWidth                 |
 | renderInRootScaffold  | Boolean                     | Whether to render the popup in the root (outermost) Scaffold. When true, the popup covers the full screen. When false, it renders within the current Scaffold's bounds with position compensation. | true |
+| borderWidth | Dp? | Border width | null |
+| borderColor | Color | Border color | Color.Unspecified |
 | content               | @Composable () -> Unit      | The content to display inside the popup.                          | -                                          |
 
 ### ListPopupColumn

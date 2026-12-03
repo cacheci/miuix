@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.window.Dialog
 import top.yukonga.miuix.kmp.layout.DialogContentLayout
 import top.yukonga.miuix.kmp.layout.DialogDefaults
+import top.yukonga.miuix.kmp.layout.resolvePopupBorder
 import top.yukonga.miuix.kmp.theme.LocalDismissState
 import top.yukonga.miuix.kmp.utils.RemovePlatformDialogDefaultEffects
 import top.yukonga.miuix.kmp.utils.WindowNavigationEventScope
@@ -48,6 +49,8 @@ import top.yukonga.miuix.kmp.utils.platformDialogProperties
  * @param cornerRadius Optional corner radius override. If null, [DialogDefaults.CornerRadius]
  *   for the centered presentation, or derived from the screen corner radius (clamped to
  *   32dp..48dp) when bottom-attached.
+ * @param borderWidth The border width, or null to use the theme setting. Zero hides the border.
+ * @param borderColor The border color, or [Color.Unspecified] to use the theme outline.
  * @param content The [Composable] content of the [WindowDialog].
  */
 @Composable
@@ -68,6 +71,8 @@ fun WindowDialog(
     maxWidth: Dp = DialogDefaults.MaxWidth,
     largeScreen: Boolean? = null,
     cornerRadius: Dp? = null,
+    borderWidth: Dp? = null,
+    borderColor: Color = Color.Unspecified,
     content: @Composable () -> Unit,
 ) {
     val statusBarsPadding = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
@@ -84,6 +89,7 @@ fun WindowDialog(
         titleColor = titleColor,
         summaryColor = summaryColor,
         backgroundColor = backgroundColor,
+        border = resolvePopupBorder(borderWidth, borderColor),
         outsideMargin = outsideMargin,
         insideMargin = insideMargin,
         popupHost = { visible, hostContent ->

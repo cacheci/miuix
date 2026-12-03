@@ -204,6 +204,7 @@ fun TabRow(
  * @param listState The [LazyListState] to be used for the [TabRow].
  * @param interactionSource The [MutableInteractionSource] to be used for the [TabRow].
  * @param indication The [Indication] to be used for the [TabRow].
+ * @param borderWidth The border width, or null to use the theme setting.
  */
 @Composable
 fun TabRowWithContour(
@@ -221,10 +222,13 @@ fun TabRowWithContour(
     listState: LazyListState? = null,
     interactionSource: MutableInteractionSource? = null,
     indication: Indication? = null,
+    borderWidth: Dp? = null,
 ) {
     val currentOnTabSelected by rememberUpdatedState(onTabSelected)
     val contourPadding = 5.dp
     val outerCornerRadius = cornerRadius + contourPadding
+    val outlineWidth = borderWidth ?: if (MiuixTheme.accessibility.showBorders) TabRowDefaults.AccessibilityBorderWidth else 0.dp
+    val outlineColor = MiuixTheme.colorScheme.outline
 
     BoxWithConstraints(
         modifier = Modifier
@@ -282,6 +286,7 @@ fun TabRowWithContour(
             modifier = Modifier
                 .fillMaxSize()
                 .squircleBackground(color = colors.backgroundColor(false), cornerRadius = outerCornerRadius)
+                .squircleBorder(width = { outlineWidth }, color = { outlineColor }, cornerRadius = outerCornerRadius)
                 .padding(contourPadding)
                 .nestedScroll(TabRowNestedScrollConnection)
                 .overScrollHorizontal(
@@ -294,7 +299,8 @@ fun TabRowWithContour(
                     .offset { IntOffset((indicatorOffset.value - scrollOffset).fastRoundToInt(), 0) }
                     .width(config.tabWidth)
                     .fillMaxHeight()
-                    .squircleBackground(color = colors.backgroundColor(true), cornerRadius = config.cornerRadius),
+                    .squircleBackground(color = colors.backgroundColor(true), cornerRadius = config.cornerRadius)
+                    .squircleBorder(width = { outlineWidth }, color = { outlineColor }, cornerRadius = config.cornerRadius),
             )
             LazyRow(
                 state = config.listState,
@@ -353,12 +359,13 @@ private fun TabItem(
     indication: Indication? = null,
 ) {
     val outlineColor = MiuixTheme.colorScheme.outline
+    val showBorders = MiuixTheme.accessibility.showBorders
     Box(
         modifier = Modifier
             .fillMaxHeight()
             .width(width)
             .squircleBorder(
-                width = { if (isSelected) 0.dp else 1.dp },
+                width = { if (isSelected && !showBorders) 0.dp else TabRowDefaults.AccessibilityBorderWidth },
                 color = { outlineColor },
                 cornerRadius = cornerRadius,
             )
@@ -504,6 +511,8 @@ private fun calculateTabWidth(
 }
 
 object TabRowDefaults {
+    /** The border width used when accessibility borders are enabled. */
+    val AccessibilityBorderWidth = 1.dp
 
     /**
      * The default height of the [TabRow].

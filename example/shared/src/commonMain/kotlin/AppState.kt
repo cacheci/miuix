@@ -4,6 +4,7 @@
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
+import top.yukonga.miuix.kmp.theme.AccessibilityOptions
 
 @Stable
 data class AppState(
@@ -12,6 +13,7 @@ data class AppState(
     val seedIndex: Int = 0,
     val paletteStyle: Int = 0,
     val colorSpec: Int = 0,
+    val accessibility: AccessibilityOptions = AccessibilityOptions(),
     // UI
     val showFPSMonitor: Boolean = false,
     val showTopAppBar: Boolean = true,

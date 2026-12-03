@@ -41,6 +41,7 @@ fun App(
         keyColor = keyColor,
         paletteStyle = appState.paletteStyle,
         colorSpec = appState.colorSpec,
+        accessibility = appState.accessibility,
     ) {
         CompositionLocalProvider(
             LocalAppState provides appState,

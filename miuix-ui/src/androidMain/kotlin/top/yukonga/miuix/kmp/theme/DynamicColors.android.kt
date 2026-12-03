@@ -23,7 +23,7 @@ private data class SystemPaletteInfo(
 )
 
 @Composable
-actual fun platformDynamicColors(dark: Boolean): Colors {
+internal actual fun platformDynamicColors(dark: Boolean, enhanceContrast: Boolean): Colors {
     val context = LocalContext.current
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         val paletteInfo = readSystemPaletteInfo(context)
@@ -34,14 +34,15 @@ actual fun platformDynamicColors(dark: Boolean): Colors {
                 colorSpec = paletteInfo.colorSpec,
                 paletteStyle = paletteInfo.paletteStyle,
                 dark = dark,
+                enhanceContrast = enhanceContrast,
             )
         }
     }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         val roles = systemMd3Roles(context, dark)
-        return mapMd3RolesToMiuixColorsCommon(roles, dark)
+        return mapMd3RolesToMiuixColorsCommon(roles, dark, enhanceContrast)
     }
-    return monetSystemColors(dark)
+    return monetSystemColors(dark, enhanceContrast)
 }
 
 @SuppressLint("InlinedApi", "UseKtx")

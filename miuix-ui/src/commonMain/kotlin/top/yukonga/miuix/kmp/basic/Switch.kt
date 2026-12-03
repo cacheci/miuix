@@ -7,6 +7,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -35,7 +36,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -47,9 +51,11 @@ import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.theme.LocalColors
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.theme.orThemeOutline
 import top.yukonga.miuix.kmp.theme.MiuixTheme.isDynamicColor
 import kotlin.math.absoluteValue
 
@@ -60,6 +66,7 @@ import kotlin.math.absoluteValue
  * @param onCheckedChange The callback to be called when the state of the [Switch] changes.
  * @param modifier The modifier to be applied to the [Switch].
  * @param colors The [SwitchColors] of the [Switch].
+ * @param borderWidth The border width, or null to use the theme setting.
  * @param enabled Whether the [Switch] is enabled.
  */
 @Composable
@@ -68,6 +75,7 @@ fun Switch(
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
     colors: SwitchColors = SwitchDefaults.switchColors(),
+    borderWidth: Dp? = null,
     enabled: Boolean = true,
 ) {
     val currentOnCheckedChange by rememberUpdatedState(onCheckedChange)
@@ -137,13 +145,67 @@ fun Switch(
         }
     }
 
+    val showBorder = borderWidth != null || MiuixTheme.accessibility.showBorders
+    val showStateIndicators = MiuixTheme.accessibility.showStateIndicators
+    val stateIndicatorColor = MiuixTheme.colorScheme.onSurface
+
     Box(
         modifier = modifier
             .wrapContentSize(Alignment.Center)
             .size(49.dp, 28.dp)
+            .then(
+                if (showBorder) {
+                    Modifier.border(
+                        width = borderWidth ?: SwitchDefaults.AccessibilityBorderWidth,
+                        color = colors.borderColor.orThemeOutline(),
+                        shape = capsuleShape,
+                    )
+                } else Modifier
+            )
             .clip(capsuleShape)
             .drawBehind {
                 drawRect(backgroundColorState.value)
+                if (showStateIndicators) {
+                    val markerOnLeft = checked == (layoutDirection == LayoutDirection.Ltr)
+                    val markerCenter = Offset(
+                        x = if (markerOnLeft) size.height / 2f else size.width - size.height / 2f,
+                        y = size.height / 2f,
+                    )
+                    val markerRadius = size.height * 0.14f
+                    val markerStrokeWidth = 1.dp.toPx()
+
+                    if (enabled && checked) {
+                        drawLine(
+                            color = thumbColorState.value,
+                            start = markerCenter.copy(y = markerCenter.y - markerRadius),
+                            end = markerCenter.copy(y = markerCenter.y + markerRadius),
+                            strokeWidth = markerStrokeWidth,
+                            cap = StrokeCap.Round,
+                        )
+                    } else if (enabled) {
+                        drawCircle(
+                            color = stateIndicatorColor,
+                            radius = markerRadius,
+                            center = markerCenter,
+                            style = Stroke(width = markerStrokeWidth),
+                        )
+                    } else {
+                        drawLine(
+                            color = stateIndicatorColor,
+                            start = markerCenter - Offset(markerRadius, markerRadius),
+                            end = markerCenter + Offset(markerRadius, markerRadius),
+                            strokeWidth = markerStrokeWidth,
+                            cap = StrokeCap.Round,
+                        )
+                        drawLine(
+                            color = stateIndicatorColor,
+                            start = markerCenter + Offset(markerRadius, -markerRadius),
+                            end = markerCenter + Offset(-markerRadius, markerRadius),
+                            strokeWidth = markerStrokeWidth,
+                            cap = StrokeCap.Round,
+                        )
+                    }
+                }
             }
             .hoverable(
                 interactionSource = interactionSource,
@@ -165,6 +227,17 @@ fun Switch(
                 .drawBehind {
                     drawCircle(color = thumbColorState.value)
                 }
+                .then(
+                    if (showBorder) {
+                        Modifier.border(
+                            width = borderWidth ?: SwitchDefaults.AccessibilityBorderWidth,
+                            color = colors.borderColor.orThemeOutline(),
+                            shape = CircleShape,
+                        )
+                    } else {
+                        Modifier
+                    }
+                )
                 .then(
                     if (enabled) {
                         Modifier.draggable(
@@ -224,6 +297,11 @@ fun Switch(
 object SwitchDefaults {
 
     /**
+     * The border width used when accessibility borders are enabled.
+     */
+    val AccessibilityBorderWidth = 1.dp
+
+    /**
      * The default colors for the [Switch].
      */
     @Composable
@@ -236,6 +314,7 @@ object SwitchDefaults {
         uncheckedTrackColor: Color = MiuixTheme.colorScheme.secondary,
         disabledCheckedTrackColor: Color = MiuixTheme.colorScheme.disabledPrimary,
         disabledUncheckedTrackColor: Color = MiuixTheme.colorScheme.disabledSecondary,
+        borderColor: Color = MiuixTheme.colorScheme.outline,
     ): SwitchColors = remember(
         checkedThumbColor,
         uncheckedThumbColor,
@@ -245,6 +324,7 @@ object SwitchDefaults {
         uncheckedTrackColor,
         disabledCheckedTrackColor,
         disabledUncheckedTrackColor,
+        borderColor,
     ) {
         SwitchColors(
             checkedThumbColor = checkedThumbColor,
@@ -255,6 +335,7 @@ object SwitchDefaults {
             uncheckedTrackColor = uncheckedTrackColor,
             disabledCheckedTrackColor = disabledCheckedTrackColor,
             disabledUncheckedTrackColor = disabledUncheckedTrackColor,
+            borderAllColor = borderColor,
         )
     }
 }
@@ -269,6 +350,7 @@ data class SwitchColors(
     private val uncheckedTrackColor: Color,
     private val disabledCheckedTrackColor: Color,
     private val disabledUncheckedTrackColor: Color,
+    private val borderAllColor: Color = Color.Unspecified,
 ) {
     @Stable
     internal fun checkedThumbColor(enabled: Boolean): Color = if (enabled) checkedThumbColor else disabledCheckedThumbColor
@@ -281,4 +363,6 @@ data class SwitchColors(
 
     @Stable
     internal fun uncheckedTrackColor(enabled: Boolean): Color = if (enabled) uncheckedTrackColor else disabledUncheckedTrackColor
+
+    internal val borderColor: Color = borderAllColor
 }

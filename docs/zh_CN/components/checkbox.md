@@ -69,6 +69,7 @@ Checkbox(
 | modifier  | Modifier          | 应用于复选框的修饰符                              | Modifier                          | 否       |
 | colors    | CheckboxColors    | 复选框的颜色配置                                  | CheckboxDefaults.checkboxColors() | 否       |
 | enabled   | Boolean           | 复选框是否可交互                                  | true                              | 否       |
+| borderWidth | Dp? | 边框宽度，为 null 时使用主题设置 | null | 否 |
 
 ### CheckboxDefaults 对象
 

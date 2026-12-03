@@ -6,4 +6,5 @@ package top.yukonga.miuix.kmp.theme
 import androidx.compose.runtime.Composable
 
 @Composable
-actual fun platformDynamicColors(dark: Boolean): Colors = monetSystemColors(dark)
+internal actual fun platformDynamicColors(dark: Boolean, enhanceContrast: Boolean): Colors =
+    monetSystemColors(dark, enhanceContrast)

@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.basic.DropdownColors
@@ -18,6 +19,7 @@ import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.ListPopupDefaults
 import top.yukonga.miuix.kmp.basic.PopupPositionProvider
 import top.yukonga.miuix.kmp.layout.CascadingListPopupLayout
+import top.yukonga.miuix.kmp.layout.resolvePopupBorder
 import top.yukonga.miuix.kmp.utils.MiuixPopupUtils.Companion.PopupLayout
 
 /**
@@ -38,6 +40,8 @@ import top.yukonga.miuix.kmp.utils.MiuixPopupUtils.Companion.PopupLayout
  * @param renderInRootScaffold Whether to render in the outermost Scaffold.
  * @param dropdownColors Colors used by every row.
  * @param collapseOnSelection When true, selecting any leaf dismisses the popup.
+ * @param borderWidth The border width, or null to use the theme setting. Zero hides the border.
+ * @param borderColor The border color, or [Color.Unspecified] to use the theme outline.
  */
 @Composable
 fun OverlayCascadingListPopup(
@@ -54,6 +58,8 @@ fun OverlayCascadingListPopup(
     renderInRootScaffold: Boolean = true,
     dropdownColors: DropdownColors = DropdownDefaults.dropdownColors(),
     collapseOnSelection: Boolean = true,
+    borderWidth: Dp? = null,
+    borderColor: Color = Color.Unspecified,
 ) {
     CascadingListPopupLayout(
         show = show,
@@ -82,5 +88,6 @@ fun OverlayCascadingListPopup(
         minWidth = minWidth,
         dropdownColors = dropdownColors,
         collapseOnSelection = collapseOnSelection,
+        border = resolvePopupBorder(borderWidth, borderColor),
     )
 }

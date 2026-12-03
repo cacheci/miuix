@@ -54,6 +54,8 @@ WindowBottomSheet(
 }
 ```
 
+A `null` `borderWidth` follows `showBorders` and uses 1 dp when enabled. A positive width enables the border for this popup, and `0.dp` hides it. The default `borderColor` of `Color.Unspecified` uses the current theme’s `outline`. The sheet draws the border along the top and sides.
+
 ## Properties
 
 ### WindowBottomSheet Properties
@@ -77,6 +79,8 @@ WindowBottomSheet(
 | dragHandleColor            | Color                     | Drag indicator color                                           | BottomSheetDefaults.dragHandleColor()  | No       |
 | allowDismiss               | Boolean                   | Whether to allow dismissing the sheet via drag or back gesture | true                                         | No       |
 | enableNestedScroll         | Boolean                   | Whether to enable nested scrolling for the content             | true                                         | No       |
+| borderWidth | Dp? | Border width | null | No |
+| borderColor | Color | Border color | Color.Unspecified | No |
 | content                    | @Composable () -> Unit    | Bottom sheet content                                           | -                                            | Yes      |
 
 ### BottomSheetDefaults Object

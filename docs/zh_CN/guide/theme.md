@@ -97,6 +97,23 @@ fun App() {
   }
   ```
 
+## 无障碍
+
+通过 `ThemeController.accessibility` 分别启用以下选项，三项均默认关闭。
+
+- `showBorders` 为支持的控件添加轮廓。控件显式指定的边框宽度优先。
+- `enhanceContrast` 为静态浅色和深色配色指定内容、禁用内容、卡片和背景色。Monet 沿用取色得到的背景及普通、`high`、`highest` 卡片颜色，并调整前景和边框明度。
+- `showStateIndicators` 在开关中绘制开、关和禁用标记，并为禁用且未选中的复选框绘制斜线。
+
+```kotlin
+val controller = remember {
+    ThemeController(
+        accessibility = AccessibilityOptions(showBorders = true),
+    )
+}
+MiuixTheme(controller = controller) { /* 内容 */ }
+```
+
 ## ThemeController
 
 `ThemeController` 管理当前 Miuix 主题的配色方案。

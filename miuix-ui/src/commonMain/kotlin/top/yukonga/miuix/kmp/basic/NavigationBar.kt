@@ -279,11 +279,16 @@ fun FloatingNavigationBar(
     horizontalAlignment: Alignment.Horizontal = CenterHorizontally,
     horizontalOutSidePadding: Dp = FloatingNavigationBarDefaults.HorizontalOutSidePadding,
     shadowElevation: Dp = FloatingNavigationBarDefaults.ShadowElevation,
-    showDivider: Boolean = false,
+    showDivider: Boolean = MiuixTheme.accessibility.showBorders,
     defaultWindowInsetsPadding: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val shape = RoundedCornerShape(cornerRadius)
+    val dividerColor = if (MiuixTheme.accessibility.showBorders) {
+        MiuixTheme.colorScheme.outline
+    } else {
+        MiuixTheme.colorScheme.dividerLine
+    }
 
     val navBarBottomPadding = WindowInsets.navigationBars.only(WindowInsetsSides.Bottom).asPaddingValues().calculateBottomPadding()
     val bottomPaddingValue = when (platform()) {
@@ -324,7 +329,7 @@ fun FloatingNavigationBar(
                     if (showDivider) {
                         Modifier
                             .squircleBackground(
-                                color = MiuixTheme.colorScheme.dividerLine,
+                                color = dividerColor,
                                 cornerRadius = cornerRadius,
                             )
                             .padding(0.75.dp)

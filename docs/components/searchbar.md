@@ -72,6 +72,8 @@ SearchBar(
 | leadingIcon       | @Composable (() -> Unit)? | Leading icon                         | default search icon  | No       |
 | trailingIcon      | @Composable (() -> Unit)? | Trailing icon                        | default clear button | No       |
 | interactionSource | MutableInteractionSource? | Interaction source                   | null                 | No       |
+| borderWidth | Dp? | Border width, or null to use the theme setting | null | No |
+| borderColor | Color | Outline color when a border is shown | MiuixTheme.colorScheme.outline | No |
 
 ### SearchBarDefaults Object
 

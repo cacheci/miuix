@@ -122,6 +122,8 @@ OverlayCascadingListPopup(
 )
 ```
 
+A `null` `borderWidth` follows `showBorders` and uses 1 dp when enabled. A positive width enables the border for this popup, and `0.dp` hides it. The default `borderColor` of `Color.Unspecified` uses the current theme’s `outline`.
+
 ## Properties
 
 ### OverlayCascadingListPopup
@@ -141,6 +143,8 @@ OverlayCascadingListPopup(
 | renderInRootScaffold  | Boolean                     | Whether to render the popup in the root (outermost) Scaffold. When true, the popup covers the full screen. When false, it renders within the current Scaffold's bounds with position compensation. | true |
 | dropdownColors        | DropdownColors              | Colors used by every row.                                                                                                                                                    | DropdownDefaults.dropdownColors()          |
 | collapseOnSelection   | Boolean                     | When true, selecting any leaf dismisses the popup.                                                                                                                           | true                                       |
+| borderWidth | Dp? | Border width | null |
+| borderColor | Color | Border color | Color.Unspecified |
 
 ### DropdownEntry
 

@@ -106,7 +106,7 @@ CircularProgressIndicator(progress = null)
 | Property Name   | Type     | Description                        | Default Value                                                             | Required |
 | --------------- | -------- | ---------------------------------- | ------------------------------------------------------------------------- | -------- |
 | modifier        | Modifier | Modifier applied to the indicator  | Modifier                                                                  | No       |
-| color           | Color    | Color of the progress indicator    | Color.Gray                                                                | No       |
+| color           | Color    | Color of the progress indicator    | `MiuixTheme.colorScheme.onSurface` with enhanced contrast, otherwise `Color.Gray`                                                                | No       |
 | size            | Dp       | Size of the indicator              | ProgressIndicatorDefaults.DefaultInfiniteProgressIndicatorSize            | No       |
 | strokeWidth     | Dp       | Stroke width of the circular track | ProgressIndicatorDefaults.DefaultInfiniteProgressIndicatorStrokeWidth     | No       |
 | orbitingDotSize | Dp       | Size of the orbiting dot           | ProgressIndicatorDefaults.DefaultInfiniteProgressIndicatorOrbitingDotSize | No       |

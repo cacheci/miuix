@@ -38,12 +38,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -79,6 +81,12 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeout
+import top.yukonga.miuix.kmp.layout.PopupBorder
+import top.yukonga.miuix.kmp.layout.drawPopupSurface
+import top.yukonga.miuix.kmp.layout.popupSurface
+import top.yukonga.miuix.kmp.layout.resolvePopupBorder
+import top.yukonga.miuix.kmp.squircle.addSquircleRect
+import top.yukonga.miuix.kmp.squircle.isSquircleEnabled
 import top.yukonga.miuix.kmp.squircle.squircleBackground
 import top.yukonga.miuix.kmp.theme.LocalContentColor
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -492,6 +500,8 @@ fun TooltipScope.PlainTooltip(
  * @param cornerRadius the corner radius of the tooltip.
  * @param colors the [RichTooltipColors] of the tooltip.
  * @param insideMargin the margin inside the tooltip.
+ * @param borderWidth The border width, or null to use the theme setting. Zero hides the border.
+ * @param borderColor The border color, or [Color.Unspecified] to use the theme outline.
  * @param text the body content of the tooltip.
  */
 @Composable
@@ -504,6 +514,8 @@ fun TooltipScope.RichTooltip(
     cornerRadius: Dp = TooltipDefaults.RichTooltipCornerRadius,
     colors: RichTooltipColors = TooltipDefaults.richTooltipColors(),
     insideMargin: PaddingValues = TooltipDefaults.RichTooltipInsideMargin,
+    borderWidth: Dp? = null,
+    borderColor: Color = Color.Unspecified,
     text: @Composable () -> Unit,
 ) {
     TooltipSurface(
@@ -512,6 +524,7 @@ fun TooltipScope.RichTooltip(
         cornerRadius = cornerRadius,
         containerColor = colors.containerColor,
         insideMargin = insideMargin,
+        border = resolvePopupBorder(borderWidth, borderColor),
         modifier = modifier.semantics(mergeDescendants = false) {
             isTraversalGroup = true
         },
@@ -544,12 +557,14 @@ private fun TooltipScope.TooltipSurface(
     containerColor: Color,
     insideMargin: PaddingValues,
     modifier: Modifier = Modifier,
+    border: PopupBorder? = null,
     content: @Composable () -> Unit,
 ) {
     val drawCaret = caretShape != null &&
         (positioning == TooltipAnchorPosition.Above || positioning == TooltipAnchorPosition.Below)
     val caretOnTop = positioning == TooltipAnchorPosition.Below
     val caretSize = TooltipDefaults.caretSize
+    val squircleEnabled = isSquircleEnabled()
     var selfBounds by remember { mutableStateOf<LayoutCoordinates?>(null) }
 
     Box(
@@ -558,29 +573,46 @@ private fun TooltipScope.TooltipSurface(
             .onGloballyPositioned { selfBounds = it }
             .then(
                 if (drawCaret) {
-                    Modifier.drawBehind {
-                        val anchor = obtainAnchorBounds() ?: return@drawBehind
-                        val self = selfBounds ?: return@drawBehind
-                        if (!anchor.isAttached || !self.isAttached) return@drawBehind
-                        val anchorCenterX = anchor.positionInWindow().x + anchor.size.width / 2f
-                        val selfX = self.positionInWindow().x
+                    Modifier.drawWithCache {
+                        val caret = Path()
                         val caretHalf = caretSize.width.toPx() / 2f
-                        val cr = cornerRadius.toPx()
-                        val centerX = (anchorCenterX - selfX)
-                            .coerceIn(cr + caretHalf, size.width - cr - caretHalf)
                         val caretHeight = caretSize.height.toPx()
-                        val path = Path()
-                        if (caretOnTop) {
-                            path.moveTo(centerX, 0f)
-                            path.lineTo(centerX - caretHalf, caretHeight)
-                            path.lineTo(centerX + caretHalf, caretHeight)
-                        } else {
-                            path.moveTo(centerX, size.height)
-                            path.lineTo(centerX - caretHalf, size.height - caretHeight)
-                            path.lineTo(centerX + caretHalf, size.height - caretHeight)
+                        val radius = cornerRadius.toPx()
+                        val caretInset = (radius + caretHalf).coerceAtMost(size.width / 2f)
+                        val tipY = if (caretOnTop) 0f else size.height
+                        val baseY = if (caretOnTop) caretHeight else size.height - caretHeight
+                        val bodyOutline = Path()
+                        if (border != null) {
+                            val body = Path().apply {
+                                addSquircleRect(size.width, size.height - caretHeight, radius, squircleEnabled = squircleEnabled)
+                            }
+                            bodyOutline.addPath(body, Offset(0f, if (caretOnTop) caretHeight else 0f))
                         }
-                        path.close()
-                        drawPath(path, color = containerColor)
+                        onDrawWithContent {
+                            val anchor = obtainAnchorBounds()
+                            val self = selfBounds
+                            var outline = bodyOutline
+                            if (anchor != null && self != null && anchor.isAttached && self.isAttached) {
+                                val anchorCenterX = anchor.positionInWindow().x + anchor.size.width / 2f
+                                val centerX = (anchorCenterX - self.positionInWindow().x)
+                                    .coerceIn(caretInset, size.width - caretInset)
+                                caret.rewind()
+                                caret.moveTo(centerX, tipY)
+                                caret.lineTo(centerX - caretHalf, baseY)
+                                caret.lineTo(centerX + caretHalf, baseY)
+                                caret.close()
+                                if (border == null) {
+                                    drawPath(caret, color = containerColor)
+                                } else {
+                                    outline = Path.combine(PathOperation.Union, bodyOutline, caret)
+                                }
+                            }
+                            if (border == null) {
+                                drawContent()
+                            } else {
+                                drawPopupSurface(outline, containerColor, border, clipContent = false)
+                            }
+                        }
                     }
                 } else {
                     Modifier
@@ -597,7 +629,13 @@ private fun TooltipScope.TooltipSurface(
                     shape = RoundedCornerShape(cornerRadius),
                     shadow = Shadow(radius = 10.dp, color = Color.Black, alpha = 0.1f),
                 )
-                .squircleBackground(color = containerColor, cornerRadius = cornerRadius)
+                .then(
+                    when {
+                        border == null -> Modifier.squircleBackground(color = containerColor, cornerRadius = cornerRadius)
+                        drawCaret -> Modifier
+                        else -> Modifier.popupSurface(containerColor, cornerRadius, border)
+                    },
+                )
                 .padding(insideMargin),
         ) {
             content()
@@ -666,6 +704,8 @@ fun TooltipBox(
  * @param enabled whether hover / long press on the anchor shows the tooltip.
  * @param positioning the preferred [TooltipAnchorPosition] of the tooltip.
  * @param colors the [RichTooltipColors] of the tooltip.
+ * @param borderWidth The border width, or null to use the theme setting. Zero hides the border.
+ * @param borderColor The border color, or [Color.Unspecified] to use the theme outline.
  * @param content the anchor content.
  */
 @Composable
@@ -679,6 +719,8 @@ fun RichTooltipBox(
     enabled: Boolean = true,
     positioning: TooltipAnchorPosition = TooltipAnchorPosition.Below,
     colors: RichTooltipColors = TooltipDefaults.richTooltipColors(),
+    borderWidth: Dp? = null,
+    borderColor: Color = Color.Unspecified,
     content: @Composable () -> Unit,
 ) {
     TooltipBox(
@@ -714,6 +756,8 @@ fun RichTooltipBox(
                     }
                 },
                 colors = colors,
+                borderWidth = borderWidth,
+                borderColor = borderColor,
             ) {
                 Text(
                     text = text,

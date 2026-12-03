@@ -78,6 +78,8 @@ Box {
 Cascading depth is capped at 2. Items at the secondary level cannot have their own `children`; deeper trees are silently ignored.
 :::
 
+A `null` `borderWidth` follows `showBorders` and uses 1 dp when enabled. A positive width enables the border for this popup, and `0.dp` hides it. The default `borderColor` of `Color.Unspecified` uses the current theme’s `outline`.
+
 ## Properties
 
 ### WindowCascadingListPopup
@@ -96,6 +98,8 @@ Cascading depth is capped at 2. Items at the secondary level cannot have their o
 | minWidth              | Dp                          | Minimum width of the popup.                                                                  | 200.dp                                     |
 | dropdownColors        | DropdownColors              | Colors used by every row.                                                                    | DropdownDefaults.dropdownColors()          |
 | collapseOnSelection   | Boolean                     | When true, selecting any leaf dismisses the popup.                                           | true                                       |
+| borderWidth | Dp? | Border width | null |
+| borderColor | Color | Border color | Color.Unspecified |
 
 ### DropdownEntry
 

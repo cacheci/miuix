@@ -61,6 +61,7 @@ internal fun colorsFromSeed(
     colorSpec: ThemeColorSpec,
     paletteStyle: ThemePaletteStyle,
     dark: Boolean,
+    enhanceContrast: Boolean,
 ): Colors {
     // Check if the selected style supports SPEC_2025
     val isSpec2025Supported = when (paletteStyle) {
@@ -183,11 +184,17 @@ internal fun colorsFromSeed(
         outlineVariant = Color(scheme.outlineVariant),
         onSurfaceVariant = Color(scheme.onSurfaceVariant),
     )
-    return mapMd3RolesToMiuixColorsCommon(roles, dark)
+    return mapMd3RolesToMiuixColorsCommon(roles, dark, enhanceContrast)
 }
 
 @Stable
-internal fun monetSystemColors(dark: Boolean): Colors = colorsFromSeed(seed = Color(0xFF6750A4), colorSpec = ThemeColorSpec.Spec2021, paletteStyle = ThemePaletteStyle.TonalSpot, dark = dark)
+internal fun monetSystemColors(dark: Boolean, enhanceContrast: Boolean): Colors = colorsFromSeed(
+    seed = Color(0xFF6750A4),
+    colorSpec = ThemeColorSpec.Spec2021,
+    paletteStyle = ThemePaletteStyle.TonalSpot,
+    dark = dark,
+    enhanceContrast = enhanceContrast,
+)
 
 /**
  * A controller for managing the current color scheme of the Miuix theme.
@@ -212,6 +219,9 @@ internal fun monetSystemColors(dark: Boolean): Colors = colorsFromSeed(seed = Co
  *   effective [colorSpec] will fall back to [ThemeColorSpec.Spec2021].
  * @param isDark Whether the system is in dark mode. This is used when the [colorSchemeMode] is
  *   set to a System or MonetSystem mode and the dark mode is not explicitly specified.
+ * @param highContrastLightColors The color scheme used for high-contrast light appearance.
+ * @param highContrastDarkColors The color scheme used for high-contrast dark appearance.
+ * @param accessibility The accessibility options for the theme.
  */
 @Stable
 class ThemeController(
@@ -222,6 +232,9 @@ class ThemeController(
     colorSpec: ThemeColorSpec = ThemeColorSpec.Spec2021,
     paletteStyle: ThemePaletteStyle = ThemePaletteStyle.TonalSpot,
     isDark: Boolean? = null,
+    highContrastLightColors: Colors = highContrastLightColorScheme(),
+    highContrastDarkColors: Colors = highContrastDarkColorScheme(),
+    val accessibility: AccessibilityOptions = AccessibilityOptions(),
 ) {
     val colorSchemeMode: ColorSchemeMode by mutableStateOf(colorSchemeMode)
     val lightColors: Colors by mutableStateOf(lightColors)
@@ -230,36 +243,40 @@ class ThemeController(
     val colorSpec: ThemeColorSpec by mutableStateOf(colorSpec)
     val paletteStyle: ThemePaletteStyle by mutableStateOf(paletteStyle)
     val isDark: Boolean? by mutableStateOf(isDark)
+    val highContrastLightColors: Colors by mutableStateOf(highContrastLightColors)
+    val highContrastDarkColors: Colors by mutableStateOf(highContrastDarkColors)
 
     @Composable
     fun currentColors(): Colors = when (colorSchemeMode) {
         ColorSchemeMode.System -> {
             val dark = isDark ?: isSystemInDarkTheme()
-            if (dark) darkColors else lightColors
+            when {
+                dark && accessibility.enhanceContrast -> highContrastDarkColors
+                dark -> darkColors
+                accessibility.enhanceContrast -> highContrastLightColors
+                else -> lightColors
+            }
         }
 
-        ColorSchemeMode.Light -> lightColors
+        ColorSchemeMode.Light -> if (accessibility.enhanceContrast) highContrastLightColors else lightColors
 
-        ColorSchemeMode.Dark -> darkColors
+        ColorSchemeMode.Dark -> if (accessibility.enhanceContrast) highContrastDarkColors else darkColors
 
-        ColorSchemeMode.MonetSystem -> {
-            val dark = isDark ?: isSystemInDarkTheme()
-            keyColor?.let {
-                remember(keyColor, dark, colorSpec, paletteStyle) { colorsFromSeed(seed = it, colorSpec = colorSpec, paletteStyle = paletteStyle, dark = dark) }
-            } ?: platformDynamicColors(dark = dark)
-        }
+        ColorSchemeMode.MonetSystem -> currentMonetColors(dark = isDark ?: isSystemInDarkTheme())
 
-        ColorSchemeMode.MonetLight -> {
-            keyColor?.let {
-                remember(keyColor, colorSpec, paletteStyle) { colorsFromSeed(seed = it, colorSpec = colorSpec, paletteStyle = paletteStyle, dark = false) }
-            } ?: platformDynamicColors(dark = false)
-        }
+        ColorSchemeMode.MonetLight -> currentMonetColors(dark = false)
 
-        ColorSchemeMode.MonetDark -> {
-            keyColor?.let {
-                remember(keyColor, colorSpec, paletteStyle) { colorsFromSeed(seed = it, colorSpec = colorSpec, paletteStyle = paletteStyle, dark = true) }
-            } ?: platformDynamicColors(dark = true)
-        }
+        ColorSchemeMode.MonetDark -> currentMonetColors(dark = true)
+    }
+
+    @Composable
+    private fun currentMonetColors(dark: Boolean): Colors {
+        val enhanceContrast = accessibility.enhanceContrast
+        return keyColor?.let { seed ->
+            remember(seed, dark, colorSpec, paletteStyle, enhanceContrast) {
+                colorsFromSeed(seed, colorSpec, paletteStyle, dark, enhanceContrast)
+            }
+        } ?: platformDynamicColors(dark, enhanceContrast)
     }
 }
 

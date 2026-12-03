@@ -79,7 +79,7 @@ PullToRefresh 组件有以下几种状态：
 | pullToRefreshState      | PullToRefreshState     | 下拉刷新状态控制器       | rememberPullToRefreshState()           | 否       |
 | contentPadding          | PaddingValues          | 内容区的内边距           | PaddingValues(0.dp)                    | 否       |
 | topAppBarScrollBehavior | ScrollBehavior         | 顶部应用栏滚动行为       | null                                   | 否       |
-| color                   | Color                  | 刷新指示器的颜色         | PullToRefreshDefaults.color            | 否       |
+| color                   | Color                  | 刷新指示器的颜色         | 开启增强对比度时使用 `MiuixTheme.colorScheme.onSurface`，否则使用 `PullToRefreshDefaults.color`            | 否       |
 | circleSize              | Dp                     | 刷新指示器圆圈的大小     | PullToRefreshDefaults.circleSize       | 否       |
 | refreshTexts            | List\<String>          | 不同状态下显示的文本列表 | PullToRefreshDefaults.refreshTexts     | 否       |
 | refreshTextStyle        | TextStyle              | 刷新文本的样式           | PullToRefreshDefaults.refreshTextStyle | 否       |

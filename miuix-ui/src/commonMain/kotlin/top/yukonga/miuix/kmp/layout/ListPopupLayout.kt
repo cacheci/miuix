@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
@@ -63,6 +64,8 @@ import top.yukonga.miuix.kmp.window.WindowListPopup
  *   is cancelled mid-flight (e.g., by [show] toggling back to true).
  * @param maxHeight The maximum height of the popup.
  * @param minWidth The minimum width of the popup.
+ * @param borderWidth The popup border width override.
+ * @param borderColor The popup border color override.
  * @param content The content of the popup.
  */
 @Composable
@@ -77,6 +80,8 @@ internal fun ListPopupLayout(
     onDismissFinished: (() -> Unit)? = null,
     maxHeight: Dp? = null,
     minWidth: Dp = ListPopupDefaults.MinWidth,
+    borderWidth: Dp?,
+    borderColor: Color,
     content: @Composable () -> Unit,
 ) {
     val fractionProgress = remember { Animatable(0f) }
@@ -242,6 +247,8 @@ internal fun ListPopupLayout(
                     alphaProgress = { alphaProgress.value * (1f - backProgress.value) },
                     popupLayoutPosition = layoutInfo.popupLayoutPosition,
                     localTransformOrigin = layoutInfo.localTransformOrigin,
+                    borderWidth = borderWidth,
+                    borderColor = borderColor,
                     content = {
                         CompositionLocalProvider(LocalDismissState provides requestDismiss) {
                             content()

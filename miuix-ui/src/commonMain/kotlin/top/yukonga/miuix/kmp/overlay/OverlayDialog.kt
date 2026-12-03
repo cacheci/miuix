@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import top.yukonga.miuix.kmp.layout.DialogContentLayout
 import top.yukonga.miuix.kmp.layout.DialogDefaults
+import top.yukonga.miuix.kmp.layout.resolvePopupBorder
 import top.yukonga.miuix.kmp.utils.MiuixPopupUtils.Companion.DialogLayout
 
 /**
@@ -41,6 +42,8 @@ import top.yukonga.miuix.kmp.utils.MiuixPopupUtils.Companion.DialogLayout
  * @param cornerRadius Optional corner radius override. If null, [DialogDefaults.CornerRadius]
  *   for the centered presentation, or derived from the screen corner radius (clamped to
  *   32dp..48dp) when bottom-attached.
+ * @param borderWidth The border width, or null to use the theme setting. Zero hides the border.
+ * @param borderColor The border color, or [Color.Unspecified] to use the theme outline.
  * @param content The [Composable] content of the [OverlayDialog].
  */
 @Composable
@@ -62,6 +65,8 @@ fun OverlayDialog(
     maxWidth: Dp = DialogDefaults.MaxWidth,
     largeScreen: Boolean? = null,
     cornerRadius: Dp? = null,
+    borderWidth: Dp? = null,
+    borderColor: Color = Color.Unspecified,
     content: @Composable () -> Unit,
 ) {
     DialogContentLayout(
@@ -69,6 +74,7 @@ fun OverlayDialog(
         titleColor = titleColor,
         summaryColor = summaryColor,
         backgroundColor = backgroundColor,
+        border = resolvePopupBorder(borderWidth, borderColor),
         outsideMargin = outsideMargin,
         insideMargin = insideMargin,
         popupHost = { visible, hostContent ->

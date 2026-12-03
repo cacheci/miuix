@@ -52,6 +52,8 @@ WindowDialog(
 }
 ```
 
+A `null` `borderWidth` follows `showBorders` and uses 1 dp when enabled. A positive width enables the border for this popup, and `0.dp` hides it. The default `borderColor` of `Color.Unspecified` uses the current theme’s `outline`.
+
 ## Properties
 
 ### WindowDialog Properties
@@ -74,6 +76,8 @@ WindowDialog(
 | maxWidth                   | Dp                     | Maximum width of the dialog                                   | DialogDefaults.MaxWidth          | No       |
 | largeScreen                | Boolean?               | Overrides the large-screen presentation (centered scale/fade instead of bottom slide-in). When null, detected from the window size | null | No |
 | cornerRadius               | Dp?                    | Overrides the dialog corner radius. When null, DialogDefaults.CornerRadius for the centered presentation, or derived from the screen corner radius (clamped to 32dp..48dp) when bottom-attached | null | No |
+| borderWidth | Dp? | Border width | null | No |
+| borderColor | Color | Border color | Color.Unspecified | No |
 | content                    | @Composable () -> Unit | Dialog content                                                | -                                      | Yes      |
 
 ### DialogDefaults

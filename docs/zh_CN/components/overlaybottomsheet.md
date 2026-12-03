@@ -50,6 +50,8 @@ Scaffold {
 }
 ```
 
+`borderWidth` 为 `null` 时遵循 `showBorders`，开启时使用 1 dp。正值可单独开启边框，`0.dp` 隐藏边框。`borderColor` 默认为 `Color.Unspecified`，绘制时使用当前主题的 `outline`。 底部弹层只在顶部和两侧绘制边框。
+
 ## 属性
 
 ### OverlayBottomSheet 属性
@@ -74,6 +76,8 @@ Scaffold {
 | allowDismiss               | Boolean                   | 是否允许通过拖拽或返回手势关闭抽屉           | true                                       | 否       |
 | enableNestedScroll         | Boolean                   | 是否允许内容嵌套滚动                         | true                                       | 否       |
 | renderInRootScaffold       | Boolean                   | 是否在根（最外层）Scaffold 中渲染底部抽屉。为 true 时，覆盖全屏。为 false 时，在当前 Scaffold 的范围内渲染 | true | 否 |
+| borderWidth | Dp? | 边框宽度 | null | 否 |
+| borderColor | Color | 边框颜色 | Color.Unspecified | 否 |
 | content                    | @Composable () -> Unit    | 底部抽屉的内容                               | -                                          | 是       |
 
 ### BottomSheetDefaults

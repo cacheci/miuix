@@ -40,6 +40,7 @@ Card {
 | onClick           | (() -> Unit)?                      | 点击事件回调             | null                         | 否       | 交互式   |
 | onLongPress       | (() -> Unit)?                      | 长按事件回调             | null                         | 否       | 交互式   |
 | content           | @Composable ColumnScope.() -> Unit | 卡片内容区域的可组合函数 | -                            | 是       | 所有     |
+| borderWidth | Dp? | 边框宽度，为 null 时使用主题设置 | null | 否 | 全部 |
 
 ::: warning 注意
 部分属性仅在创建可交互的卡片时可用！

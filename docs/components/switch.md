@@ -50,6 +50,7 @@ Switch(
 | modifier        | Modifier             | Modifier applied to the switch     | Modifier                      | No       |
 | colors          | SwitchColors         | Color configuration for the switch | SwitchDefaults.switchColors() | No       |
 | enabled         | Boolean              | Whether the switch is interactive  | true                          | No       |
+| borderWidth | Dp? | Border width, or null to use the theme setting | null | No |
 
 ### SwitchDefaults Object
 

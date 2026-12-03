@@ -65,6 +65,8 @@ Box {
 }
 ```
 
+`borderWidth` 为 `null` 时遵循 `showBorders`，开启时使用 1 dp。正值可单独开启边框，`0.dp` 隐藏边框。`borderColor` 默认为 `Color.Unspecified`，绘制时使用当前主题的 `outline`。
+
 ## 属性
 
 ### WindowListPopup 属性
@@ -80,6 +82,8 @@ Box {
 | onDismissFinished     | (() -> Unit)?               | 关闭动画完成后调用；若关闭过程被中途取消（例如 `show` 被设回 true），则不会触发 | null    |
 | maxHeight             | Dp?                         | 弹窗内容的最大高度                   | null                                       |
 | minWidth              | Dp                          | 弹窗内容的最小宽度                   | ListPopupDefaults.MinWidth                 |
+| borderWidth | Dp? | 边框宽度 | null |
+| borderColor | Color | 边框颜色 | Color.Unspecified |
 | content               | @Composable () -> Unit      | 要在弹窗内显示的内容                 | -                                          |
 
 ### ListPopupColumn 属性

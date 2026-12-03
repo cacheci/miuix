@@ -142,7 +142,7 @@ NavigationBar {
 | horizontalAlignment        | Alignment.Horizontal      | 导航栏在其父容器中的水平对齐方式   | CenterHorizontally                      | 否       |
 | horizontalOutSidePadding   | Dp                        | 导航栏外部的水平内边距             | FloatingNavigationBarDefaults.HorizontalOutSidePadding | 否       |
 | shadowElevation            | Dp                        | 导航栏的阴影高度                   | FloatingNavigationBarDefaults.ShadowElevation          | 否       |
-| showDivider                | Boolean                   | 是否显示导航栏周围的分割线         | false                                   | 否       |
+| showDivider                | Boolean                   | 是否显示导航栏周围的分割线         | MiuixTheme.accessibility.showBorders                                   | 否       |
 | defaultWindowInsetsPadding | Boolean                   | 是否应用默认窗口嵌入边距           | true                                    | 否       |
 | content                    | @Composable () -> Unit    | 导航栏的内容                       | -                                       | 是       |
 

@@ -79,7 +79,7 @@ PullToRefresh has the following states:
 | pullToRefreshState      | PullToRefreshState     | PullToRefresh state            | rememberPullToRefreshState()           | No       |
 | contentPadding          | PaddingValues          | Content padding                | PaddingValues(0.dp)                    | No       |
 | topAppBarScrollBehavior | ScrollBehavior         | Top app bar scroll behavior    | null                                   | No       |
-| color                   | Color                  | Indicator color                | PullToRefreshDefaults.color            | No       |
+| color                   | Color                  | Indicator color                | `MiuixTheme.colorScheme.onSurface` with enhanced contrast, otherwise `PullToRefreshDefaults.color`            | No       |
 | circleSize              | Dp                     | Indicator circle size          | PullToRefreshDefaults.circleSize       | No       |
 | refreshTexts            | List\<String>          | Text list for different states | PullToRefreshDefaults.refreshTexts     | No       |
 | refreshTextStyle        | TextStyle              | Refresh text style             | PullToRefreshDefaults.refreshTextStyle | No       |

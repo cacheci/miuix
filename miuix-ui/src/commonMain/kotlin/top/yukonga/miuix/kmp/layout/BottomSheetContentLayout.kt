@@ -81,7 +81,6 @@ import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.anim.folmeSpring
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.overlay.OverlayBottomSheet
-import top.yukonga.miuix.kmp.squircle.squircleSurface
 import top.yukonga.miuix.kmp.theme.LocalDismissState
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.window.WindowBottomSheet
@@ -119,6 +118,7 @@ import kotlin.math.abs
 internal fun BottomSheetContentLayout(
     show: Boolean,
     backgroundColor: Color,
+    border: PopupBorder?,
     cornerRadius: Dp,
     sheetMaxWidth: Dp,
     outsideMargin: DpSize,
@@ -285,6 +285,7 @@ internal fun BottomSheetContentLayout(
             BottomSheetContent(
                 title = title,
                 backgroundColor = backgroundColor,
+                border = border,
                 cornerRadius = cornerRadius,
                 sheetMaxWidth = sheetMaxWidth,
                 outsideMargin = outsideMargin,
@@ -325,6 +326,7 @@ internal fun BottomSheetContentLayout(
 internal fun BottomSheetContent(
     title: String?,
     backgroundColor: Color,
+    border: PopupBorder?,
     cornerRadius: Dp,
     sheetMaxWidth: Dp,
     outsideMargin: DpSize,
@@ -549,6 +551,7 @@ internal fun BottomSheetContent(
         startAction = startAction,
         endAction = endAction,
         backgroundColor = backgroundColor,
+        border = border,
         cornerRadius = cornerRadius,
         sheetMaxWidth = sheetMaxWidth,
         outsideMargin = outsideMargin,
@@ -578,6 +581,7 @@ private fun BottomSheetColumn(
     startAction: (@Composable () -> Unit)?,
     endAction: (@Composable () -> Unit)?,
     backgroundColor: Color,
+    border: PopupBorder?,
     cornerRadius: Dp,
     sheetMaxWidth: Dp,
     outsideMargin: DpSize,
@@ -630,12 +634,11 @@ private fun BottomSheetColumn(
                 }
                 .then(if (defaultWindowInsetsPadding) Modifier.imePadding() else Modifier)
                 .padding(horizontal = outsideMargin.width)
-                .squircleSurface(
+                .popupSurface(
                     color = backgroundColor,
-                    topStart = cornerRadius,
-                    topEnd = cornerRadius,
-                    bottomEnd = 0.dp,
-                    bottomStart = 0.dp,
+                    cornerRadius = cornerRadius,
+                    border = border,
+                    openBottom = true,
                 )
                 .padding(horizontal = insideMargin.width)
                 .padding(bottom = insideMargin.height),

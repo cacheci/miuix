@@ -109,7 +109,7 @@ CircularProgressIndicator(progress = null)
 | 属性名          | 类型     | 说明                 | 默认值                                                                    | 是否必须 |
 | --------------- | -------- | -------------------- | ------------------------------------------------------------------------- | -------- |
 | modifier        | Modifier | 应用于进度条的修饰符 | Modifier                                                                  | 否       |
-| color           | Color    | 进度指示器的颜色     | Color.Gray                                                                | 否       |
+| color           | Color    | 进度指示器的颜色     | 开启增强对比度时使用 `MiuixTheme.colorScheme.onSurface`，否则使用 `Color.Gray`                                                                | 否       |
 | size            | Dp       | 进度指示器的大小     | ProgressIndicatorDefaults.DefaultInfiniteProgressIndicatorSize            | 否       |
 | strokeWidth     | Dp       | 环形轨道的描边宽度   | ProgressIndicatorDefaults.DefaultInfiniteProgressIndicatorStrokeWidth     | 否       |
 | orbitingDotSize | Dp       | 环绕点的大小         | ProgressIndicatorDefaults.DefaultInfiniteProgressIndicatorOrbitingDotSize | 否       |

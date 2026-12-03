@@ -39,6 +39,7 @@ Card {
 | onClick           | (() -> Unit)?                      | Callback when clicked                     | null                         | No       | Interactive |
 | onLongPress       | (() -> Unit)?                      | Callback when long pressed                | null                         | No       | Interactive |
 | content           | @Composable ColumnScope.() -> Unit | Composable function for card content area | -                            | Yes      | All         |
+| borderWidth | Dp? | Border width, or null to use the theme setting | null | No | All |
 
 ::: warning
 Some properties are only available when creating an interactive card!

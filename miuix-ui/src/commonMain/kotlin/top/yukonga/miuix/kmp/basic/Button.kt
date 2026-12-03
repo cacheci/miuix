@@ -27,9 +27,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import top.yukonga.miuix.kmp.squircle.squircleBorder
 import top.yukonga.miuix.kmp.squircle.squircleSurface
 import top.yukonga.miuix.kmp.theme.LocalContentColor
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.theme.orThemeOutline
 
 /**
  * A [Button] component with Miuix style.
@@ -43,6 +45,7 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
  * @param colors The [ButtonColors] of the [Button].
  * @param insideMargin The margin inside the [Button].
  * @param interactionSource The [MutableInteractionSource] to be used for the [Button].
+ * @param borderWidth The border width, or null to use the theme setting.
  * @param indication The [Indication] to be used for the [Button].
  * @param content The [Composable] content of the [Button].
  */
@@ -58,6 +61,7 @@ fun Button(
     insideMargin: PaddingValues = ButtonDefaults.InsideMargin,
     interactionSource: MutableInteractionSource? = null,
     indication: Indication? = LocalIndication.current,
+    borderWidth: Dp? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
     @Suppress("NAME_SHADOWING")
@@ -69,11 +73,23 @@ fun Button(
     }
     val containerColor = if (enabled) colors.color else colors.disabledColor
     val contentColor = if (enabled) colors.contentColor else colors.disabledContentColor
+    val showBorder = borderWidth != null || MiuixTheme.accessibility.showBorders
     CompositionLocalProvider(LocalContentColor provides contentColor) {
         Box(
             modifier = modifier
                 .semantics { role = Role.Button }
                 .squircleSurface(color = containerColor, cornerRadius = cornerRadius)
+                .then(
+                    if (showBorder) {
+                        Modifier.squircleBorder(
+                            width = borderWidth ?: ButtonDefaults.AccessibilityBorderWidth,
+                            color = colors.borderColor.orThemeOutline(),
+                            cornerRadius = cornerRadius,
+                        )
+                    } else {
+                        Modifier
+                    }
+                )
                 .clickable(
                     interactionSource = interactionSource,
                     indication = indication,
@@ -105,6 +121,7 @@ fun Button(
  * @param colors The [TextButtonColors] of the [TextButton].
  * @param insideMargin The margin inside the [TextButton].
  * @param interactionSource The [MutableInteractionSource] to be used for the [TextButton].
+ * @param borderWidth The border width, or null to use the theme setting.
  * @param indication The [Indication] to be used for the [TextButton].
  */
 @Composable
@@ -120,6 +137,7 @@ fun TextButton(
     insideMargin: PaddingValues = ButtonDefaults.InsideMargin,
     textStyle: TextStyle? = null,
     interactionSource: MutableInteractionSource? = null,
+    borderWidth: Dp? = null,
     indication: Indication? = LocalIndication.current,
 ) {
     val mappedColors = remember(colors) {
@@ -128,6 +146,7 @@ fun TextButton(
             disabledColor = colors.disabledColor,
             contentColor = colors.textColor,
             disabledContentColor = colors.disabledTextColor,
+            borderColor = colors.borderColor,
         )
     }
     Button(
@@ -140,6 +159,7 @@ fun TextButton(
         colors = mappedColors,
         insideMargin = insideMargin,
         interactionSource = interactionSource,
+        borderWidth = borderWidth,
         indication = indication,
     ) {
         Text(
@@ -174,6 +194,11 @@ object ButtonDefaults {
     val InsideMargin = PaddingValues(horizontal = 16.dp, vertical = 13.dp)
 
     /**
+     * The border width used when accessibility borders are enabled.
+     */
+    val AccessibilityBorderWidth = 1.dp
+
+    /**
      * The default [ButtonColors] for all buttons.
      */
     @Composable
@@ -182,12 +207,14 @@ object ButtonDefaults {
         disabledColor: Color = MiuixTheme.colorScheme.disabledSecondaryVariant,
         contentColor: Color = MiuixTheme.colorScheme.onSecondaryVariant,
         disabledContentColor: Color = MiuixTheme.colorScheme.disabledOnSecondaryVariant,
-    ): ButtonColors = remember(color, disabledColor, contentColor, disabledContentColor) {
+        borderColor: Color = MiuixTheme.colorScheme.outline,
+    ): ButtonColors = remember(color, disabledColor, contentColor, disabledContentColor, borderColor) {
         ButtonColors(
             color = color,
             disabledColor = disabledColor,
             contentColor = contentColor,
             disabledContentColor = disabledContentColor,
+            borderColor = borderColor,
         )
     }
 
@@ -200,12 +227,14 @@ object ButtonDefaults {
         disabledColor: Color = MiuixTheme.colorScheme.disabledPrimaryButton,
         contentColor: Color = MiuixTheme.colorScheme.onPrimary,
         disabledContentColor: Color = MiuixTheme.colorScheme.disabledOnPrimaryButton,
-    ): ButtonColors = remember(color, disabledColor, contentColor, disabledContentColor) {
+        borderColor: Color = MiuixTheme.colorScheme.outline,
+    ): ButtonColors = remember(color, disabledColor, contentColor, disabledContentColor, borderColor) {
         ButtonColors(
             color = color,
             disabledColor = disabledColor,
             contentColor = contentColor,
             disabledContentColor = disabledContentColor,
+            borderColor = borderColor,
         )
     }
 
@@ -218,12 +247,14 @@ object ButtonDefaults {
         disabledColor: Color = MiuixTheme.colorScheme.disabledSecondaryVariant,
         textColor: Color = MiuixTheme.colorScheme.onSecondaryVariant,
         disabledTextColor: Color = MiuixTheme.colorScheme.disabledOnSecondaryVariant,
-    ): TextButtonColors = remember(color, disabledColor, textColor, disabledTextColor) {
+        borderColor: Color = MiuixTheme.colorScheme.outline,
+    ): TextButtonColors = remember(color, disabledColor, textColor, disabledTextColor, borderColor) {
         TextButtonColors(
             color = color,
             disabledColor = disabledColor,
             textColor = textColor,
             disabledTextColor = disabledTextColor,
+            borderColor = borderColor,
         )
     }
 
@@ -236,12 +267,14 @@ object ButtonDefaults {
         disabledColor: Color = MiuixTheme.colorScheme.disabledPrimaryButton,
         textColor: Color = MiuixTheme.colorScheme.onPrimary,
         disabledTextColor: Color = MiuixTheme.colorScheme.disabledOnPrimaryButton,
-    ): TextButtonColors = remember(color, disabledColor, textColor, disabledTextColor) {
+        borderColor: Color = MiuixTheme.colorScheme.outline,
+    ): TextButtonColors = remember(color, disabledColor, textColor, disabledTextColor, borderColor) {
         TextButtonColors(
             color = color,
             disabledColor = disabledColor,
             textColor = textColor,
             disabledTextColor = disabledTextColor,
+            borderColor = borderColor,
         )
     }
 }
@@ -252,6 +285,7 @@ data class ButtonColors(
     val disabledColor: Color,
     val contentColor: Color,
     val disabledContentColor: Color,
+    val borderColor: Color = Color.Unspecified,
 )
 
 @Immutable
@@ -260,4 +294,5 @@ data class TextButtonColors(
     val disabledColor: Color,
     val textColor: Color,
     val disabledTextColor: Color,
+    val borderColor: Color = Color.Unspecified,
 )

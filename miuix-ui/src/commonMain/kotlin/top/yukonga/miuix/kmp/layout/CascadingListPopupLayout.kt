@@ -99,6 +99,7 @@ internal fun CascadingListPopupLayout(
     maxHeight: Dp? = null,
     minWidth: Dp = 200.dp,
     collapseOnSelection: Boolean = true,
+    border: PopupBorder?,
 ) {
     val internalVisible = remember { mutableStateOf(false) }
     val enterFraction = remember { Animatable(0f) }
@@ -360,6 +361,7 @@ internal fun CascadingListPopupLayout(
                         layoutInfo = layoutInfo,
                         layoutDirection = layoutDirection,
                         surfaceColor = surfaceColor,
+                        border = border,
                         maskColor = maskColor,
                     )
                 }
@@ -408,6 +410,7 @@ private fun CascadingMorphSubLayout(
     layoutInfo: ListPopupLayoutInfo,
     layoutDirection: LayoutDirection,
     surfaceColor: Color,
+    border: PopupBorder?,
     maskColor: Color,
 ) {
     SubcomposeLayout(modifier = Modifier.fillMaxSize()) { constraints ->
@@ -449,6 +452,7 @@ private fun CascadingMorphSubLayout(
                 popupLayoutPosition = layoutInfo.popupLayoutPosition,
                 transformOrigin = layoutInfo.localTransformOrigin,
                 surfaceColor = surfaceColor,
+                border = border,
                 dropdownColors = dropdownColors,
                 primaryScale = primaryScale,
                 maskAlpha = maskAlpha,
@@ -554,6 +558,7 @@ private fun CascadingMorphSubLayout(
                             onLeafSelected = onLeafSelected,
                             dropdownColors = dropdownColors,
                             surfaceColor = surfaceColor,
+                            border = border,
                         )
                     }.map { it.measure(unionConstraints) }
                     SecondaryLayout(placeables, unionRect)

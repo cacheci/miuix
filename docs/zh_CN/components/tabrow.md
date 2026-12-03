@@ -95,6 +95,7 @@ TabRowWithContour(
 | listState         | LazyListState?            | 标签列表的外部滚动状态 | null                                      | 否       |
 | interactionSource | MutableInteractionSource? | 标签项的交互源       | null                                         | 否       |
 | indication        | Indication?               | 标签项的点击反馈效果 | null                                         | 否       |
+| borderWidth | Dp? | 边框宽度，为 null 时使用主题设置 | null | 否 |
 
 ### TabRowDefaults 对象
 

@@ -142,7 +142,7 @@ Colors are base colors: their alpha is multiplied by `0.4` when unselected, `0.6
 | horizontalAlignment        | Alignment.Horizontal     | Horizontal alignment within its parent  | CenterHorizontally                      | No       |
 | horizontalOutSidePadding   | Dp                       | Horizontal padding outside the nav bar  | FloatingNavigationBarDefaults.HorizontalOutSidePadding | No       |
 | shadowElevation            | Dp                       | The shadow elevation of the nav bar     | FloatingNavigationBarDefaults.ShadowElevation          | No       |
-| showDivider                | Boolean                  | Show divider line around the nav bar    | false                                   | No       |
+| showDivider                | Boolean                  | Show divider line around the nav bar    | MiuixTheme.accessibility.showBorders                                   | No       |
 | defaultWindowInsetsPadding | Boolean                  | Apply default window insets padding     | true                                    | No       |
 | content                    | @Composable () -> Unit   | The content of the nav bar              | -                                       | Yes      |
 

@@ -103,6 +103,8 @@ OverlayListPopup(
 }
 ```
 
+`borderWidth` 为 `null` 时遵循 `showBorders`，开启时使用 1 dp。正值可单独开启边框，`0.dp` 隐藏边框。`borderColor` 默认为 `Color.Unspecified`，绘制时使用当前主题的 `outline`。
+
 ## 属性
 
 ### OverlayListPopup
@@ -119,6 +121,8 @@ OverlayListPopup(
 | maxHeight             | Dp?                         | 弹窗内容的最大高度                   | null                                       |
 | minWidth              | Dp                          | 弹窗内容的最小宽度                   | ListPopupDefaults.MinWidth                 |
 | renderInRootScaffold  | Boolean                     | 是否在根（最外层）Scaffold 中渲染弹窗。为 true 时，弹窗覆盖全屏。为 false 时，在当前 Scaffold 的范围内渲染并进行位置补偿 | true |
+| borderWidth | Dp? | 边框宽度 | null |
+| borderColor | Color | 边框颜色 | Color.Unspecified |
 | content               | @Composable () -> Unit      | 要在弹窗内显示的内容                 | -                                          |
 
 ### ListPopupColumn

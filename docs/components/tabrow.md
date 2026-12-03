@@ -95,6 +95,7 @@ TabRowWithContour(
 | listState         | LazyListState?            | External scroll state for tabs   | null                                         | No       |
 | interactionSource | MutableInteractionSource? | Interaction source for tab items | null                                         | No       |
 | indication        | Indication?               | Indication for tab items         | null                                         | No       |
+| borderWidth | Dp? | Border width, or null to use the theme setting | null | No |
 
 ### TabRowDefaults Object
 

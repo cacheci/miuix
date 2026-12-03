@@ -82,6 +82,8 @@ Box {
 级联深度上限为 2。二级菜单中的项不会再处理自己的 `children`；更深层的子树会被静默忽略。
 :::
 
+`borderWidth` 为 `null` 时遵循 `showBorders`，开启时使用 1 dp。正值可单独开启边框，`0.dp` 隐藏边框。`borderColor` 默认为 `Color.Unspecified`，绘制时使用当前主题的 `outline`。
+
 ## 属性
 
 ### WindowCascadingListPopup
@@ -100,6 +102,8 @@ Box {
 | minWidth              | Dp                          | 弹窗的最小宽度                                                      | 200.dp                                     |
 | dropdownColors        | DropdownColors              | 每一行使用的颜色配置                                                | DropdownDefaults.dropdownColors()          |
 | collapseOnSelection   | Boolean                     | 为 true 时，选中任何叶子项后即关闭弹窗                              | true                                       |
+| borderWidth | Dp? | 边框宽度 | null |
+| borderColor | Color | 边框颜色 | Color.Unspecified |
 
 ### DropdownEntry
 

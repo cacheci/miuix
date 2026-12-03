@@ -70,6 +70,8 @@ SearchBar(
 | leadingIcon       | @Composable (() -> Unit)? | 前置图标          | 默认放大镜    | 否    |
 | trailingIcon      | @Composable (() -> Unit)? | 后置图标          | 默认清除按钮   | 否    |
 | interactionSource | MutableInteractionSource? | 交互源           | null     | 否    |
+| borderWidth | Dp? | 边框宽度，为 null 时使用主题设置 | null | 否 |
+| borderColor | Color | 边框颜色 | MiuixTheme.colorScheme.outline | 否 |
 
 ### SearchBarDefaults 对象
 

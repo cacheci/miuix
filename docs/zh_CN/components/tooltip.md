@@ -97,6 +97,8 @@ fun TooltipScope.PlainTooltip(
 
 ## RichTooltip
 
+`borderWidth` 为 `null` 时遵循 `showBorders`，开启时使用 1 dp。正值可单独开启边框，`0.dp` 隐藏边框。`borderColor` 默认为 `Color.Unspecified`，绘制时使用当前主题的 `outline`。 卡片与可选箭头共用一条边框。
+
 `RichTooltip` 是带可选标题与操作的持久、可交互卡片，渲染在普通 `surfaceContainer` 上。它是 `TooltipScope` 扩展。
 
 ```kotlin
@@ -110,6 +112,8 @@ fun TooltipScope.RichTooltip(
     cornerRadius: Dp = TooltipDefaults.RichTooltipCornerRadius,
     colors: RichTooltipColors = TooltipDefaults.richTooltipColors(),
     insideMargin: PaddingValues = TooltipDefaults.RichTooltipInsideMargin,
+    borderWidth: Dp? = null,
+    borderColor: Color = Color.Unspecified,
     text: @Composable () -> Unit,
 )
 ```
@@ -264,6 +268,8 @@ fun RichTooltipBox(
     enabled: Boolean = true,
     positioning: TooltipAnchorPosition = TooltipAnchorPosition.Below,
     colors: RichTooltipColors = TooltipDefaults.richTooltipColors(),
+    borderWidth: Dp? = null,
+    borderColor: Color = Color.Unspecified,
     content: @Composable () -> Unit,
 )
 ```

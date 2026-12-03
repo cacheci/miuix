@@ -88,6 +88,7 @@ Button(
 | insideMargin      | PaddingValues                   | 按钮内部边距             | ButtonDefaults.InsideMargin   | 否       |
 | interactionSource | MutableInteractionSource?       | 按钮的交互源             | null                          | 否       |
 | indication        | Indication?                     | 点击交互的反馈效果       | LocalIndication.current       | 否       |
+| borderWidth | Dp? | 边框宽度，为 null 时使用主题设置 | null | 否 |
 | content           | @Composable RowScope.() -> Unit | 按钮内容区域的可组合函数 | -                             | 是       |
 
 ### TextButton 属性
@@ -106,6 +107,7 @@ Button(
 | textStyle         | TextStyle?                | 按钮文本的文本样式   | null（MiuixTheme.textStyles.button）| 否     |
 | interactionSource | MutableInteractionSource? | 按钮的交互源         | null                              | 否       |
 | indication        | Indication?               | 点击交互的反馈效果   | LocalIndication.current           | 否       |
+| borderWidth | Dp? | 边框宽度，为 null 时使用主题设置 | null | 否 |
 
 ### ButtonDefaults 对象
 

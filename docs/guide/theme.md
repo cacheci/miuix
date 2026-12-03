@@ -98,6 +98,23 @@ fun App() {
   }
   ```
 
+## Accessibility
+
+Set `ThemeController.accessibility` to enable any of these options. All three default to off.
+
+- `showBorders` adds outlines to supported components. An explicit component border width takes precedence.
+- `enhanceContrast` uses dedicated content, disabled content, card, and background colors in static light and dark palettes. Monet keeps its original background and all three card levels, while adjusting foreground and outline tones.
+- `showStateIndicators` adds on, off, and disabled marks to switches and a slash to disabled, unchecked checkboxes.
+
+```kotlin
+val controller = remember {
+    ThemeController(
+        accessibility = AccessibilityOptions(showBorders = true),
+    )
+}
+MiuixTheme(controller = controller) { /* Content */ }
+```
+
 ## ThemeController
 
 The `ThemeController` manages the current color scheme of the Miuix theme.

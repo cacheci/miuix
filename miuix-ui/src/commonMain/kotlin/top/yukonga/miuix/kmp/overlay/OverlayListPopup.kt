@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import top.yukonga.miuix.kmp.basic.ListPopupColumn
 import top.yukonga.miuix.kmp.basic.ListPopupDefaults
@@ -31,6 +32,8 @@ import top.yukonga.miuix.kmp.utils.MiuixPopupUtils.Companion.PopupLayout
  * @param renderInRootScaffold Whether to render the popup in the root (outermost) Scaffold.
  *   When true (default), the popup covers the full screen. When false, it renders within the
  *   current Scaffold's bounds with position compensation.
+ * @param borderWidth The border width, or null to use the theme setting. Zero hides the border.
+ * @param borderColor The border color, or [Color.Unspecified] to use the theme outline.
  * @param content The [Composable] content of the [OverlayListPopup]. You should use the [ListPopupColumn] in general.
  */
 @Composable
@@ -45,6 +48,8 @@ fun OverlayListPopup(
     maxHeight: Dp? = null,
     minWidth: Dp = ListPopupDefaults.MinWidth,
     renderInRootScaffold: Boolean = true,
+    borderWidth: Dp? = null,
+    borderColor: Color = Color.Unspecified,
     content: @Composable () -> Unit,
 ) {
     ListPopupLayout(
@@ -71,6 +76,8 @@ fun OverlayListPopup(
         onDismissFinished = onDismissFinished,
         maxHeight = maxHeight,
         minWidth = minWidth,
+        borderWidth = borderWidth,
+        borderColor = borderColor,
         content = content,
     )
 }

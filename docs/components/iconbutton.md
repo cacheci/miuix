@@ -86,6 +86,7 @@ Scaffold {
 | minHeight       | Dp                     | Button minimum height              | IconButtonDefaults.MinHeight    | No       |
 | minWidth        | Dp                     | Button minimum width               | IconButtonDefaults.MinWidth     | No       |
 | content         | @Composable () -> Unit | Button content, typically an Icon  | -                               | Yes      |
+| borderWidth | Dp? | Border width, or null to use the theme setting | null | No |
 
 ### IconButtonDefaults Object
 

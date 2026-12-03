@@ -70,6 +70,7 @@ Checkbox(
 | modifier      | Modifier            | Modifier applied to the Checkbox                               | Modifier                          | No       |
 | colors        | CheckboxColors      | Color configuration for the Checkbox                           | CheckboxDefaults.checkboxColors() | No       |
 | enabled       | Boolean             | Whether the Checkbox is interactive                            | true                              | No       |
+| borderWidth | Dp? | Border width, or null to use the theme setting | null | No |
 
 ### CheckboxDefaults Object
 

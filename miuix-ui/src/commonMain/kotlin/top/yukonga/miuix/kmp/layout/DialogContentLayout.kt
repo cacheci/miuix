@@ -63,7 +63,6 @@ import top.yukonga.miuix.kmp.anim.DecelerateEasing
 import top.yukonga.miuix.kmp.anim.folmeSpring
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.overlay.OverlayDialog
-import top.yukonga.miuix.kmp.squircle.squircleSurface
 import top.yukonga.miuix.kmp.theme.LocalDismissState
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.getRoundedCorner
@@ -104,6 +103,7 @@ internal fun DialogContentLayout(
     titleColor: Color,
     summaryColor: Color,
     backgroundColor: Color,
+    border: PopupBorder?,
     outsideMargin: DpSize,
     insideMargin: DpSize,
     popupHost: @Composable (visible: Boolean, content: @Composable () -> Unit) -> Unit,
@@ -248,6 +248,7 @@ internal fun DialogContentLayout(
             summary = summary,
             summaryColor = summaryColor,
             backgroundColor = backgroundColor,
+            border = border,
             outsideMargin = outsideMargin,
             insideMargin = insideMargin,
             defaultWindowInsetsPadding = defaultWindowInsetsPadding,
@@ -276,6 +277,7 @@ internal fun DialogContent(
     summary: String?,
     summaryColor: Color,
     backgroundColor: Color,
+    border: PopupBorder?,
     outsideMargin: DpSize,
     insideMargin: DpSize,
     defaultWindowInsetsPadding: Boolean,
@@ -355,7 +357,7 @@ internal fun DialogContent(
         .pointerInput(Unit) {
             detectTapGestures { /* Consume click */ }
         }
-        .squircleSurface(color = backgroundColor, cornerRadius = resolvedCornerRadius)
+        .popupSurface(color = backgroundColor, cornerRadius = resolvedCornerRadius, border = border)
         .padding(horizontal = insideMargin.width, vertical = insideMargin.height)
 
     Box(

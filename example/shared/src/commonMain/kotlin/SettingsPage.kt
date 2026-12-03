@@ -286,6 +286,32 @@ private fun SettingsContent(
                     }
                 }
             }
+            item(key = "settingsAccessibility") {
+                SmallTitle("Accessibility")
+                Card(modifier = Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)) {
+                    SwitchPreference(
+                        title = "Show borders",
+                        checked = appState.accessibility.showBorders,
+                        onCheckedChange = { checked ->
+                            updateAppState { state -> state.copy(accessibility = state.accessibility.copy(showBorders = checked)) }
+                        },
+                    )
+                    SwitchPreference(
+                        title = "Enhance contrast",
+                        checked = appState.accessibility.enhanceContrast,
+                        onCheckedChange = { checked ->
+                            updateAppState { state -> state.copy(accessibility = state.accessibility.copy(enhanceContrast = checked)) }
+                        },
+                    )
+                    SwitchPreference(
+                        title = "Non-color indicators",
+                        checked = appState.accessibility.showStateIndicators,
+                        onCheckedChange = { checked ->
+                            updateAppState { state -> state.copy(accessibility = state.accessibility.copy(showStateIndicators = checked)) }
+                        },
+                    )
+                }
+            }
             item(key = "settingsTransition") {
                 SmallTitle("Navigation")
                 Card(

@@ -51,6 +51,7 @@ import top.yukonga.miuix.kmp.squircle.squircleBackground
 import top.yukonga.miuix.kmp.squircle.squircleBorder
 import top.yukonga.miuix.kmp.theme.LocalContentColor
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.theme.orThemeOutline
 
 /**
  * A [TextField] component with Miuix style.
@@ -381,6 +382,9 @@ object TextFieldDefaults {
     /** The default border width when the [TextField] is focused. */
     internal val BorderWidth = 2.dp
 
+    /** The border width used when accessibility borders are enabled. */
+    internal val AccessibilityBorderWidth = 1.dp
+
     /** The label font size when the label is floating above the text. */
     internal val LabelFontSizeFloating = 10.dp
 
@@ -399,11 +403,13 @@ object TextFieldDefaults {
         backgroundColor: Color = MiuixTheme.colorScheme.secondaryContainer,
         labelColor: Color = MiuixTheme.colorScheme.onSecondaryContainer,
         borderColor: Color = MiuixTheme.colorScheme.primary,
-    ): TextFieldColors = remember(backgroundColor, labelColor, borderColor) {
+        unfocusedBorderColor: Color = MiuixTheme.colorScheme.outline,
+    ): TextFieldColors = remember(backgroundColor, labelColor, borderColor, unfocusedBorderColor) {
         TextFieldColors(
             backgroundColor = backgroundColor,
             labelColor = labelColor,
             borderColor = borderColor,
+            unfocusedBorderColor = unfocusedBorderColor,
         )
     }
 }
@@ -420,6 +426,7 @@ data class TextFieldColors(
     val backgroundColor: Color,
     val labelColor: Color,
     val borderColor: Color,
+    val unfocusedBorderColor: Color = Color.Unspecified,
 )
 
 /**
@@ -439,8 +446,21 @@ private fun TextFieldChrome(
     isFocused: Boolean,
     innerTextField: @Composable () -> Unit,
 ) {
-    val borderWidthState = animateDpAsState(if (isFocused) TextFieldDefaults.BorderWidth else 0.dp)
-    val borderColorState = animateColorAsState(if (isFocused) colors.borderColor else colors.backgroundColor)
+    val showBorders = MiuixTheme.accessibility.showBorders
+    val borderWidthState = animateDpAsState(
+        when {
+            isFocused -> TextFieldDefaults.BorderWidth
+            showBorders -> TextFieldDefaults.AccessibilityBorderWidth
+            else -> 0.dp
+        },
+    )
+    val borderColorState = animateColorAsState(
+        when {
+            isFocused -> colors.borderColor
+            showBorders -> colors.unfocusedBorderColor.orThemeOutline()
+            else -> colors.backgroundColor
+        },
+    )
     val labelAnim = animateDpAsState(
         when (labelState) {
             LabelAnimState.Floating -> -insideMargin.height / 2

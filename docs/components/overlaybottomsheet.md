@@ -51,6 +51,8 @@ Scaffold {
 }
 ```
 
+A `null` `borderWidth` follows `showBorders` and uses 1 dp when enabled. A positive width enables the border for this popup, and `0.dp` hides it. The default `borderColor` of `Color.Unspecified` uses the current theme’s `outline`. The sheet draws the border along the top and sides.
+
 ## Properties
 
 ### OverlayBottomSheet Properties
@@ -75,6 +77,8 @@ Scaffold {
 | allowDismiss               | Boolean                   | Whether to allow dismissing the sheet via drag or back gesture | true                                       | No       |
 | enableNestedScroll         | Boolean                   | Whether to enable nested scrolling for the content             | true                                       | No       |
 | renderInRootScaffold       | Boolean                   | Whether to render the bottom sheet in the root (outermost) Scaffold. When true, it covers the full screen. When false, it renders within the current Scaffold's bounds | true | No |
+| borderWidth | Dp? | Border width | null | No |
+| borderColor | Color | Border color | Color.Unspecified | No |
 | content                    | @Composable () -> Unit    | Bottom sheet content                                           | -                                          | Yes      |
 
 ### BottomSheetDefaults Object

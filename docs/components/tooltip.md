@@ -97,6 +97,8 @@ By default the plain tooltip uses an inverse surface tone (a dark bubble in ligh
 
 ## RichTooltip
 
+A `null` `borderWidth` follows `showBorders` and uses 1 dp when enabled. A positive width enables the border for this popup, and `0.dp` hides it. The default `borderColor` of `Color.Unspecified` uses the current theme’s `outline`. The outline follows the card and its optional caret.
+
 `RichTooltip` is a persistent, interactive card with an optional title and action, rendered on a normal `surfaceContainer`. It is a `TooltipScope` extension.
 
 ```kotlin
@@ -110,6 +112,8 @@ fun TooltipScope.RichTooltip(
     cornerRadius: Dp = TooltipDefaults.RichTooltipCornerRadius,
     colors: RichTooltipColors = TooltipDefaults.richTooltipColors(),
     insideMargin: PaddingValues = TooltipDefaults.RichTooltipInsideMargin,
+    borderWidth: Dp? = null,
+    borderColor: Color = Color.Unspecified,
     text: @Composable () -> Unit,
 )
 ```
@@ -264,6 +268,8 @@ fun RichTooltipBox(
     enabled: Boolean = true,
     positioning: TooltipAnchorPosition = TooltipAnchorPosition.Below,
     colors: RichTooltipColors = TooltipDefaults.richTooltipColors(),
+    borderWidth: Dp? = null,
+    borderColor: Color = Color.Unspecified,
     content: @Composable () -> Unit,
 )
 ```

@@ -88,6 +88,7 @@ Button(
 | insideMargin      | PaddingValues                   | Internal padding of the button         | ButtonDefaults.InsideMargin   | No       |
 | interactionSource | MutableInteractionSource?       | Interaction source for the button      | null                          | No       |
 | indication        | Indication?                     | Indication for click interactions      | LocalIndication.current       | No       |
+| borderWidth | Dp? | Border width, or null to use the theme setting | null | No |
 | content           | @Composable RowScope.() -> Unit | Composable function for button content | -                             | Yes      |
 
 ### TextButton Properties
@@ -106,6 +107,7 @@ Button(
 | textStyle         | TextStyle?                | Text style of the button text     | null (MiuixTheme.textStyles.button)| No      |
 | interactionSource | MutableInteractionSource? | Interaction source for the button | null                              | No       |
 | indication        | Indication?               | Indication for click interactions | LocalIndication.current           | No       |
+| borderWidth | Dp? | Border width, or null to use the theme setting | null | No |
 
 ### ButtonDefaults Object
 

@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.Dialog
 import top.yukonga.miuix.kmp.basic.ListPopupColumn
@@ -32,6 +33,8 @@ import top.yukonga.miuix.kmp.utils.platformDialogProperties
  * @param onDismissFinished The callback when the [WindowListPopup] is completely dismissed (after exit animation).
  * @param maxHeight The maximum height of the [WindowListPopup]. If null, the height will be calculated automatically.
  * @param minWidth The minimum width of the [WindowListPopup].
+ * @param borderWidth The border width, or null to use the theme setting. Zero hides the border.
+ * @param borderColor The border color, or [Color.Unspecified] to use the theme outline.
  * @param content The [Composable] content of the [WindowListPopup]. You should use the [ListPopupColumn] in general.
  */
 @Composable
@@ -45,6 +48,8 @@ fun WindowListPopup(
     onDismissFinished: (() -> Unit)? = null,
     maxHeight: Dp? = null,
     minWidth: Dp = ListPopupDefaults.MinWidth,
+    borderWidth: Dp? = null,
+    borderColor: Color = Color.Unspecified,
     content: @Composable () -> Unit,
 ) {
     val currentOnDismissRequest = rememberUpdatedState(onDismissRequest)
@@ -72,6 +77,8 @@ fun WindowListPopup(
         onDismissFinished = onDismissFinished,
         maxHeight = maxHeight,
         minWidth = minWidth,
+        borderWidth = borderWidth,
+        borderColor = borderColor,
         content = {
             CompositionLocalProvider(
                 LocalDismissState provides {

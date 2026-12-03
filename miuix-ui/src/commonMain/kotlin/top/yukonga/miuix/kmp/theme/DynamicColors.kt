@@ -6,4 +6,7 @@ package top.yukonga.miuix.kmp.theme
 import androidx.compose.runtime.Composable
 
 @Composable
-expect fun platformDynamicColors(dark: Boolean): Colors
+fun platformDynamicColors(dark: Boolean): Colors = platformDynamicColors(dark, enhanceContrast = false)
+
+@Composable
+internal expect fun platformDynamicColors(dark: Boolean, enhanceContrast: Boolean): Colors

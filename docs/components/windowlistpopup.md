@@ -61,6 +61,8 @@ Box {
 }
 ```
 
+A `null` `borderWidth` follows `showBorders` and uses 1 dp when enabled. A positive width enables the border for this popup, and `0.dp` hides it. The default `borderColor` of `Color.Unspecified` uses the current theme’s `outline`.
+
 ## Properties
 
 ### WindowListPopup
@@ -76,6 +78,8 @@ Box {
 | onDismissFinished     | (() -> Unit)?               | Invoked after the hide animation completes; not invoked if the hide is cancelled mid-flight (e.g., `show` toggled back to true) | null         |
 | maxHeight             | Dp?                         | Maximum height of the popup content.                             | null                                       |
 | minWidth              | Dp                          | Minimum width of the popup content.                              | ListPopupDefaults.MinWidth                 |
+| borderWidth | Dp? | Border width | null |
+| borderColor | Color | Border color | Color.Unspecified |
 | content               | @Composable () -> Unit      | The content to display inside the popup.                         | -                                          |
 
 ### ListPopupColumn

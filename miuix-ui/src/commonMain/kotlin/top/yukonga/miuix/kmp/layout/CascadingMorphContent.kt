@@ -20,7 +20,6 @@ import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.input.pointer.pointerInput
@@ -67,6 +66,7 @@ internal fun CascadingPrimaryContent(
     popupLayoutPosition: PopupLayoutPosition,
     transformOrigin: TransformOrigin,
     surfaceColor: Color,
+    border: PopupBorder?,
     dropdownColors: DropdownColors,
     primaryScale: () -> Float,
     maskAlpha: () -> Float,
@@ -90,9 +90,15 @@ internal fun CascadingPrimaryContent(
                 scaleY = s
                 this.transformOrigin = transformOrigin
             }
-            .popupClipReveal(enterFraction, popupLayoutPosition, CascadingPopupCornerRadius, isSquircleEnabled())
-            .dropShadow(shape = shape, shadow = CascadeShadow)
-            .background(color = surfaceColor),
+            .popupClipReveal(
+                enterFraction,
+                popupLayoutPosition,
+                CascadingPopupCornerRadius,
+                isSquircleEnabled(),
+                surfaceColor = surfaceColor,
+                border = border,
+            )
+            .dropShadow(shape = shape, shadow = CascadeShadow),
     ) {
         Box {
             ListPopupColumn {
@@ -224,6 +230,7 @@ internal fun CascadingSecondaryContent(
     onLeafSelected: (DropdownItem) -> Unit,
     dropdownColors: DropdownColors,
     surfaceColor: Color,
+    border: PopupBorder?,
 ) {
     val cornerPx = with(LocalDensity.current) { CascadingPopupCornerRadius.toPx() }
     val anchorTopLeft = anchorLocalInUnion.topLeft
@@ -279,14 +286,7 @@ internal fun CascadingSecondaryContent(
                             bottomLeftCornerRadius = bottomRadius,
                         ),
                     )
-                    clipPath(innerPath) {
-                        drawRect(
-                            color = surfaceColor,
-                            topLeft = androidx.compose.ui.geometry.Offset.Zero,
-                            size = this.size,
-                        )
-                        this@onDrawWithContent.drawContent()
-                    }
+                    drawPopupSurface(innerPath, surfaceColor, border)
                 }
             }
             // Occupy full union size so the inner content can slide between anchor and
